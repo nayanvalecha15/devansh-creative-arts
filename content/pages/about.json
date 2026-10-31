@@ -4,8 +4,8 @@
   "eyebrow": "About",
   "headline": "A live-show company that became a creative house",
   "intro": "Devansh began in 2020 with stage productions that bring devotional and cultural stories to live audiences. More than 1,000 shows later, the same team makes AI films, produces films and stage work, and manages events — so in 2026 we took a name that says so: Devansh Creative Arts.",
-  "image": "/assets/img/about/audience.jpg",
-  "imageAlt": "The audience at a Devansh show",
+  "image": "/assets/img/founder/mohit-performing.jpg",
+  "imageAlt": "Mohit Shewani performing live on stage",
   "story": [
     {
       "heading": "It started on stage",
@@ -127,5 +127,99 @@
       "title": "Clear about what we deliver",
       "text": "You know what you are getting, when, and who to call."
     }
-  ]
+  ],
+  "press": {
+    "eyebrow": "In the press",
+    "heading": "Newspaper coverage",
+    "text": "Our shows have been covered by national and regional newspapers. Tap a clipping to read it.",
+    "items": [
+      {
+        "image": "/assets/img/press/times-of-india.jpg",
+        "alt": "The Times of India feature on redefining stage performances with innovation and storytelling",
+        "caption": "The Times of India"
+      },
+      {
+        "image": "/assets/img/press/nai-dunia.jpg",
+        "alt": "Nai Dunia newspaper clipping featuring a Mohit Shewani show",
+        "caption": "Nai Dunia"
+      },
+      {
+        "image": "/assets/img/press/pradesh-times.jpg",
+        "alt": "Pradesh Times clipping about the Journey of Sindhis staging at Ravindra Bhavan",
+        "caption": "Pradesh Times"
+      },
+      {
+        "image": "/assets/img/press/swadesh.jpg",
+        "alt": "Swadesh newspaper clipping about a Devansh show",
+        "caption": "Swadesh"
+      },
+      {
+        "image": "/assets/img/press/santnagar-bhopal.jpg",
+        "alt": "Sant Nagar, Bhopal newspaper page about Mohit Shewani at Ravindra Bhavan",
+        "caption": "Sant Nagar, Bhopal edition"
+      },
+      {
+        "image": "/assets/img/press/clipping-1.jpg",
+        "alt": "Hindi newspaper clipping about Mohit Shewani and the journey of Sindhi culture",
+        "caption": "Newspaper clipping"
+      },
+      {
+        "image": "/assets/img/press/clipping-2.jpg",
+        "alt": "Hindi newspaper clipping announcing Mohit Shewani's show",
+        "caption": "Newspaper clipping"
+      },
+      {
+        "image": "/assets/img/press/clipping-3.jpg",
+        "alt": "Hindi newspaper clipping about a Sindhi cultural programme",
+        "caption": "Newspaper clipping"
+      },
+      {
+        "image": "/assets/img/press/satna-coverage.jpg",
+        "alt": "News coverage of Journey of Sindhis in Satna",
+        "caption": "Journey of Sindhis, Satna"
+      },
+      {
+        "image": "/assets/img/press/jabalpur-coverage.jpg",
+        "alt": "News coverage of Journey of Sindhis in Jabalpur",
+        "caption": "Journey of Sindhis, Jabalpur"
+      }
+    ]
+  },
+  "recognition": {
+    "eyebrow": "Recognition",
+    "heading": "Honoured by leaders",
+    "text": "Our work has been recognised by public leaders and community figures across India.",
+    "items": [
+      {
+        "image": "/assets/img/recognition/recognition-1.jpg",
+        "alt": "Mohit Shewani being honoured by a dignitary",
+        "caption": ""
+      },
+      {
+        "image": "/assets/img/recognition/recognition-2.jpg",
+        "alt": "Mohit Shewani being honoured by a dignitary",
+        "caption": ""
+      },
+      {
+        "image": "/assets/img/recognition/recognition-3.jpg",
+        "alt": "Mohit Shewani being honoured by a dignitary",
+        "caption": ""
+      },
+      {
+        "image": "/assets/img/recognition/recognition-4.jpg",
+        "alt": "Mohit Shewani being honoured by a dignitary",
+        "caption": ""
+      },
+      {
+        "image": "/assets/img/recognition/recognition-5.jpg",
+        "alt": "Mohit Shewani being honoured by a dignitary",
+        "caption": ""
+      },
+      {
+        "image": "/assets/img/recognition/recognition-6.jpg",
+        "alt": "Mohit Shewani being honoured by a dignitary",
+        "caption": ""
+      }
+    ]
+  }
 }

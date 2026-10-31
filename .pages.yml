@@ -627,6 +627,13 @@ content:
       - name: label
         label: Label
         type: string
+    - name: press
+      label: Press line
+      type: string
+      description: e.g. Featured in The Times of India… Links to the press section on About.
+    - name: pressLink
+      label: Press link text
+      type: string
   - name: showsSection
     label: Selected shows
     type: object
@@ -800,6 +807,62 @@ content:
       label: Role tags
       type: string
       list: true
+  - name: press
+    label: In the press (newspaper clippings)
+    type: object
+    fields:
+    - name: eyebrow
+      label: Small heading
+      type: string
+    - name: heading
+      label: Heading
+      type: string
+    - name: text
+      label: Text
+      type: text
+    - name: items
+      label: Images
+      type: object
+      list: true
+      description: Tap-to-enlarge images. Only real coverage or real events.
+      fields:
+      - name: image
+        label: Image
+        type: image
+      - name: alt
+        label: Image description
+        type: string
+      - name: caption
+        label: Caption (e.g. newspaper name, or who is in the photo)
+        type: string
+  - name: recognition
+    label: Recognition (photos with dignitaries)
+    type: object
+    fields:
+    - name: eyebrow
+      label: Small heading
+      type: string
+    - name: heading
+      label: Heading
+      type: string
+    - name: text
+      label: Text
+      type: text
+    - name: items
+      label: Images
+      type: object
+      list: true
+      description: Tap-to-enlarge images. Only real coverage or real events.
+      fields:
+      - name: image
+        label: Image
+        type: image
+      - name: alt
+        label: Image description
+        type: string
+      - name: caption
+        label: Caption (e.g. newspaper name, or who is in the photo)
+        type: string
   - name: team
     label: Team (leave empty to hide)
     type: object

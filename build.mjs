@@ -538,6 +538,7 @@ function homePage() {
     <div class="reveal">
       <p class="lede">${esc(h.credibility.text)}</p>
       <dl class="fact-row">${h.credibility.facts.map((f) => `<div><dt>${esc(f.label)}</dt><dd>${esc(f.value)}</dd></div>`).join("")}</dl>
+      ${h.credibility.press && pages.about.press?.items?.length ? `<p class="press-line">${esc(h.credibility.press)} ${arrowLink(h.credibility.pressLink || "See the coverage", "/about/#press")}</p>` : ""}
     </div>
   </div>
 </section>
@@ -902,6 +903,20 @@ function workPage() {
 
 /* -------------------------------------------------------------------- ABOUT */
 
+/** A tap-to-enlarge photo wall (About: press clippings, recognition). */
+function photoWall(block, id, cls, tall = false) {
+  const items = arr(block?.items).filter((x) => assetExists(x.image));
+  if (!items.length) return "";
+  return `<section class="section ${cls}" id="${id}">
+  <div class="wrap">
+    <div class="section-head reveal"><div><p class="eyebrow">${esc(block.eyebrow)}</p><h2>${esc(block.heading)}</h2>${block.text ? `<p>${esc(block.text)}</p>` : ""}</div></div>
+    <ul class="photo-wall${tall ? " photo-wall--tall" : ""} reveal">${items
+      .map((x) => `<li><a class="gallery-item" href="${x.image}" data-lightbox-image data-alt="${esc(x.alt)}">${media({ src: x.image, alt: x.alt, ratio: tall ? "4/5" : "16/9", sizes: "(min-width: 900px) 25vw, 50vw" })}</a>${x.caption ? `<p class="photo-caption">${esc(x.caption)}</p>` : ""}</li>`)
+      .join("")}</ul>
+  </div>
+</section>`;
+}
+
 function aboutPage() {
   const p = pages.about;
   const f = p.founder;
@@ -957,6 +972,9 @@ function aboutPage() {
     </div>
   </div>
 </section>
+
+${photoWall(p.press, "press", "on-light", true)}
+${photoWall(p.recognition, "recognition", "on-dark")}
 
 ${
   p.team.length

@@ -47,9 +47,22 @@
     "Institutional events",
     "Janmashtami and spiritual celebrations"
   ],
-  "poster": "/assets/img/shows/krishnayan/poster.jpg",
-  "posterAlt": "Krishnayan show artwork: Lord Krishna playing the flute beside a peacock feather",
-  "gallery": [],
+  "poster": "/assets/img/shows/krishnayan/mohit-on-stage.jpg",
+  "posterAlt": "Mohit Shewani on stage during Krishnayan, with Lord Krishna on the LED wall behind him",
+  "gallery": [
+    {
+      "src": "/assets/img/shows/krishnayan/ensemble-fireworks.jpg",
+      "alt": "The Krishnayan ensemble on stage with stage fireworks and Krishna visuals on screen"
+    },
+    {
+      "src": "/assets/img/shows/krishnayan/wide-stage.jpg",
+      "alt": "Wide view of the Krishnayan stage with the full band and LED wall"
+    },
+    {
+      "src": "/assets/img/shows/krishnayan/krishna-led.jpg",
+      "alt": "Mohit Shewani performing in front of a Krishna visual during Krishnayan"
+    }
+  ],
   "videos": [],
   "credits": "",
   "performances": [],
@@ -58,5 +71,7 @@
   "altNames": [
     "Krishnaayan"
   ],
-  "seoDescription": "Krishnayan: a live musical on the life and teachings of Lord Krishna, with a 23-member band and AI visuals. Book it for festivals and corporate events."
+  "seoDescription": "Krishnayan: a live musical on the life and teachings of Lord Krishna, with a 23-member band and AI visuals. Book it for festivals and corporate events.",
+  "posterFocus": "",
+  "galleryRatio": "3/2"
 }

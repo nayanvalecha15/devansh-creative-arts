@@ -705,6 +705,18 @@ html:not(.js) .contact-section { padding-top: var(--section); }
 .post-body img { width: 100%; height: auto; border-radius: var(--radius); margin: 1.4rem 0; }
 .post-body a { color: var(--saffron-deep); }
 
+
+/* Press & recognition photo walls */
+.photo-wall { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(12px, 1.8vw, 24px); }
+.photo-wall--tall { grid-template-columns: repeat(5, 1fr); }
+.photo-wall .media { box-shadow: 0 18px 40px -28px rgba(16, 16, 16, 0.6); }
+.photo-wall--tall .media img { object-position: top center; }
+.photo-caption { margin-top: 0.6rem; font-size: 0.85rem; font-weight: 600; }
+.on-light .photo-caption { color: var(--ink) !important; }
+.press-line { margin-top: 1.4rem; font-size: 0.95rem; display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: center; }
+@media (max-width: 1000px) { .photo-wall--tall { grid-template-columns: repeat(3, 1fr); } }
+@media (max-width: 640px) { .photo-wall, .photo-wall--tall { grid-template-columns: repeat(2, 1fr); } }
+
 /* ------------------------------------------------------------ lightbox */
 .lightbox { width: 100vw; height: 100vh; max-width: none; max-height: none; margin: 0; padding: clamp(60px, 8vh, 80px) clamp(12px, 4vw, 48px) clamp(16px, 4vh, 40px); border: 0; background: rgba(10, 10, 10, 0.97); color: var(--ivory); }
 .lightbox::backdrop { background: rgba(10, 10, 10, 0.9); }
