@@ -1,0 +1,8 @@
+# Netlify builds the site from this repository on every change
+# (including saves from the Pages CMS dashboard).
+[build]
+  command = "node build.mjs"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "22"

@@ -1,0 +1,62 @@
+{
+  "order": 3,
+  "slug": "krishnayan",
+  "name": "Krishnayan",
+  "tagline": "A journey through Krishna. A perspective for life.",
+  "accent": "#3b7bdc",
+  "summary": "A live musical and visual experience drawn from the life and teachings of Lord Krishna, performed with a 23-member live band.",
+  "description": [
+    "Krishnayan looks at the life of Lord Krishna for what it says about everyday questions — managing life, leading people, strategy, values and Dharma. Live music and storytelling carry the narrative, supported by AI-powered visuals on a large LED backdrop.",
+    "One part of the production explores the cultural connection between Madhya Pradesh and Lord Krishna, bringing regional heritage into the story."
+  ],
+  "facts": [
+    {
+      "value": "25+",
+      "label": "Shows performed"
+    },
+    {
+      "value": "23",
+      "label": "Member live band"
+    },
+    {
+      "value": "AI",
+      "label": "Visuals on a full LED backdrop"
+    }
+  ],
+  "highlights": [
+    {
+      "title": "Krishna's wisdom, applied",
+      "text": "The narrative draws out themes of life management, leadership, strategy, values and Dharma."
+    },
+    {
+      "title": "A 23-member live band",
+      "text": "Vocals, keys, guitars, flute, tabla, dholak, drums and percussion performed live."
+    },
+    {
+      "title": "The Madhya Pradesh connection",
+      "text": "A dedicated segment on the links between Madhya Pradesh and Lord Krishna."
+    },
+    {
+      "title": "Screen and stage together",
+      "text": "AI-powered visual sequences are timed to the live performance."
+    }
+  ],
+  "suitedTo": [
+    "Cultural festivals",
+    "Corporate gatherings",
+    "Institutional events",
+    "Janmashtami and spiritual celebrations"
+  ],
+  "poster": "/assets/img/shows/krishnayan/poster.jpg",
+  "posterAlt": "Krishnayan show artwork: Lord Krishna playing the flute beside a peacock feather",
+  "gallery": [],
+  "videos": [],
+  "credits": "",
+  "performances": [],
+  "riderPdf": "/assets/docs/technical-rider.pdf",
+  "seoTitle": "Krishnayan — Live Musical on Lord Krishna",
+  "altNames": [
+    "Krishnaayan"
+  ],
+  "seoDescription": "Krishnayan: a live musical on the life and teachings of Lord Krishna, with a 23-member band and AI visuals. Book it for festivals and corporate events."
+}

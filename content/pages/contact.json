@@ -1,0 +1,34 @@
+{
+  "seoTitle": "Contact & Show Bookings",
+  "seoDescription": "Contact Devansh Creative Arts to book a live show, or to start an AI film, production or event. Send an enquiry, or reach us by email, phone or WhatsApp.",
+  "eyebrow": "Contact",
+  "headline": "What would you like to do?",
+  "text": "Choose the option that fits and fill in the short form. If you would rather talk, our email and phone number are below.",
+  "showForm": {
+    "tab": "Book a Show",
+    "tabNote": "For event organisers",
+    "heading": "Book a show",
+    "text": "Tell us about your event and we will reply with availability and the technical requirements.",
+    "submit": "Send show enquiry",
+    "success": "Thank you. Your show enquiry has been received and we will reply with availability shortly."
+  },
+  "projectForm": {
+    "tab": "Start a Project",
+    "tabNote": "AI film · production · event",
+    "heading": "Start a project",
+    "text": "Give us a short brief. A few lines is enough to begin.",
+    "submit": "Send project brief",
+    "success": "Thank you. Your project brief has been received and we will reply with next steps shortly."
+  },
+  "direct": {
+    "heading": "Prefer to talk?",
+    "text": "Reach the team directly."
+  },
+  "timelines": [
+    "As soon as possible",
+    "Within a month",
+    "In 1–3 months",
+    "More than 3 months away",
+    "Not decided yet"
+  ]
+}

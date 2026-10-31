@@ -1,0 +1,93 @@
+{
+  "order": 3,
+  "slug": "event-management",
+  "name": "Event Management",
+  "short": "Events",
+  "accent": "#2fbfa6",
+  "tag": "Planned before the day, delivered on it",
+  "line": "Cultural, devotional, corporate and community events — planned, produced and run by a team that performs live.",
+  "intro": "Years of touring live shows have taught us what an event needs: a clear running order, a stage that works, vendors who know their cue and someone in charge on the day. We now plan and manage complete events, with the option of one of our own productions as the centrepiece.",
+  "image": "/assets/img/shows/journey-of-sindhis/auditorium.jpg",
+  "imageAlt": "A full auditorium facing a lit stage at a Devansh event",
+  "seoTitle": "Cultural & Corporate Event Management",
+  "seoDescription": "Event management for cultural, corporate and community events: planning, stage, sound, light and LED, artists and live shows, and on-day management.",
+  "offerings": [
+    {
+      "title": "Event concept and planning",
+      "text": "Theme, programme and running order, budget and timeline, agreed in writing before anything is booked."
+    },
+    {
+      "title": "Stage, sound, light and LED",
+      "text": "Technical design and vendor coordination, with screen content made for your event."
+    },
+    {
+      "title": "Artists and live shows",
+      "text": "Book one of our productions or the performers your programme needs, with their requirements handled."
+    },
+    {
+      "title": "Venue, vendors and hospitality",
+      "text": "Venue liaison, décor, seating, logistics and guest management through one point of contact."
+    },
+    {
+      "title": "On-day show calling",
+      "text": "A team on site running the cue sheet, so you can host your guests instead of managing the stage."
+    }
+  ],
+  "outcomes": [
+    "One accountable team instead of a dozen separate vendors.",
+    "A programme with pace, built by people who hold live audiences for a living.",
+    "No surprises on the day: requirements, timings and responsibilities agreed in advance."
+  ],
+  "deliverables": [
+    "Event plan and running order",
+    "Budget and vendor schedule",
+    "Stage, sound, light and LED setup",
+    "Artist and show coordination",
+    "On-site event team"
+  ],
+  "suitedTo": [
+    "Festivals and cultural celebrations",
+    "Religious and community gatherings",
+    "Corporate events and annual days",
+    "College and institutional events",
+    "Launches and award evenings"
+  ],
+  "process": [
+    {
+      "title": "Discovery",
+      "text": "Date, venue, audience size, budget and what the event is for."
+    },
+    {
+      "title": "Plan",
+      "text": "A written plan with programme, running order, vendors and costs."
+    },
+    {
+      "title": "Build",
+      "text": "We book, brief and coordinate everyone, with rehearsals where needed."
+    },
+    {
+      "title": "Show day",
+      "text": "Our team runs the event from setup to the last guest leaving."
+    }
+  ],
+  "faqs": [
+    {
+      "q": "What kinds of events does Devansh Creative Arts manage?",
+      "a": "Festivals and cultural celebrations, religious and community gatherings, corporate events and annual days, college and institutional events, and launches and award evenings."
+    },
+    {
+      "q": "Can one of your live shows be part of the event?",
+      "a": "Yes. Any of our five productions — Gatha Shri Ram, Journey of Sindhis, Krishnayan, Bhajan Clubbing and Nation First — can be the centrepiece, with its stage and technical needs handled as part of the plan."
+    },
+    {
+      "q": "Do you handle stage, sound, light and LED?",
+      "a": "Yes. We plan the technical setup, coordinate the vendors and make the screen content for your event."
+    },
+    {
+      "q": "What do you need from us to plan an event?",
+      "a": "The date, the city and venue if fixed, the expected audience size, a budget range and what the event is for. A short message is enough to begin."
+    }
+  ],
+  "workFilter": "events",
+  "showreel": null
+}

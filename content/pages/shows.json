@@ -1,0 +1,42 @@
+{
+  "seoTitle": "Live Devotional & Cultural Shows",
+  "seoDescription": "Book a live show: Gatha Shri Ram, Journey of Sindhis, Krishnayan, Bhajan Clubbing and Nation First. Live music, narration and AI visuals on screen.",
+  "eyebrow": "Live Shows",
+  "headline": "Five productions, ready for your stage",
+  "text": "Every show is performed live by singers, musicians and a narrator, with AI visuals made in-house for the screen. Pick the production that fits your audience and occasion, then send us your date and venue.",
+  "faqs": [
+    {
+      "q": "Which live shows can I book?",
+      "a": "Five productions: Gatha Shri Ram (Gatha Shree Ram Mandir Ki), Journey of Sindhis, Krishnayan, Bhajan Clubbing and Nation First (Rashtra Sarvopari)."
+    },
+    {
+      "q": "How do I book a show?",
+      "a": "Send an enquiry with the show, your event date, city and venue. We reply with availability and the stage, sound and screen requirements, and plan with your venue once the booking is confirmed."
+    },
+    {
+      "q": "Are the shows performed live?",
+      "a": "Yes. Every show is performed live by singers, musicians and a narrator, with AI visuals made in-house on screen."
+    },
+    {
+      "q": "Can you manage the whole event, not just the show?",
+      "a": "Yes. Our Event Management team can plan and run the complete event around the show."
+    }
+  ],
+  "booking": {
+    "heading": "How booking works",
+    "steps": [
+      {
+        "title": "Send an enquiry",
+        "text": "Tell us the show, your event date, city and venue."
+      },
+      {
+        "title": "We check dates and the venue",
+        "text": "We confirm availability and share the stage, sound and screen requirements for the show."
+      },
+      {
+        "title": "Confirm and plan",
+        "text": "Once the booking is confirmed, we coordinate with your venue and vendors up to show day — or manage the whole event for you."
+      }
+    ]
+  }
+}

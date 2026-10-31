@@ -1,0 +1,73 @@
+{
+  "seoTitle": "Devansh Creative Arts — Live Shows, AI Films & Events",
+  "seoDescription": "Devansh Creative Arts (formerly Devansh Entertainment): live devotional and cultural shows, AI film making, production and event management.",
+  "hero": {
+    "eyebrow": "Live experiences · Film · Music · Creative productions",
+    "headline": "We create",
+    "headlineSecond": "experiences.",
+    "text": "We began with live shows — more than 1,000 of them. Today the same team makes AI films, produces films and stage productions, and plans and runs complete events.",
+    "image": "/assets/img/home/hero.jpg",
+    "imageAlt": "A full auditorium watching a Devansh live show, with the band on a lit stage",
+    "primary": "Explore what we do",
+    "secondary": "Start a project"
+  },
+  "areas": {
+    "eyebrow": "What we do",
+    "heading": "Four ways to work with us",
+    "text": "Each area has its own page. Take one on its own, or bring us in for all of it — a show, the film that promotes it and the event around it.",
+    "showsCard": {
+      "tag": "Where it started",
+      "line": "Five touring productions — devotional, cultural and patriotic — with live musicians, narration and AI visuals.",
+      "image": "/assets/img/shows/bhajan-clubbing/crowd.jpg"
+    }
+  },
+  "credibility": {
+    "number": "1,000+",
+    "label": "live shows performed",
+    "text": "Auditoriums, open grounds, campuses and community halls. That many shows teaches a team how to plan, how to hold an audience and how to deliver on the day — the discipline we bring to every film, production and event.",
+    "facts": [
+      {
+        "value": "2020",
+        "label": "Founded"
+      },
+      {
+        "value": "5",
+        "label": "Touring productions"
+      },
+      {
+        "value": "4",
+        "label": "Service areas"
+      }
+    ]
+  },
+  "showsSection": {
+    "eyebrow": "Live Shows",
+    "heading": "Selected shows",
+    "text": "Each production can be booked for festivals, community events, institutions and corporate programmes.",
+    "featured": [
+      "journey-of-sindhis",
+      "krishnayan",
+      "bhajan-clubbing"
+    ],
+    "link": "See all five shows"
+  },
+  "filmsSection": {
+    "eyebrow": "AI Film Making",
+    "heading": "Selected AI films",
+    "text": "Documentary series, festival films and song visuals, made entirely with AI-generated imagery.",
+    "link": "See all work"
+  },
+  "rename": {
+    "eyebrow": "Devansh Entertainment is now Devansh Creative Arts",
+    "heading": "The spark behind every creation.",
+    "text": [
+      "Rooted in heritage. Built for contemporary creative expression. Devansh Creative Arts is an evolving multidisciplinary brand encompassing live experiences, music, spiritual and cultural productions, cinema, digital storytelling and emerging creative formats.",
+      "Same founder, same team, same shows. The new name reflects what we already do beyond the stage — films, production and events — and gives each of them a proper home.",
+      "If you have booked us before, nothing changes: the same people will answer your call."
+    ]
+  },
+  "contactSection": {
+    "heading": "Tell us what you are planning",
+    "text": "Two short forms, so your enquiry reaches the right people straight away."
+  }
+}

@@ -1,0 +1,95 @@
+{
+  "order": 4,
+  "slug": "bhajan-clubbing",
+  "name": "Bhajan Clubbing",
+  "tagline": "Where devotion meets the beat",
+  "accent": "#1fc9bd",
+  "summary": "Traditional bhajans performed live with contemporary arrangements — a high-energy night where the audience sings, claps and dances along.",
+  "description": [
+    "Bhajan Clubbing takes bhajans a generation grew up with and stages them as a full live concert. The words stay as they are; the arrangements, rhythm and production are built for a standing, singing crowd.",
+    "The format is participatory. Call-and-response, clapping and singing together are part of the show, which makes it a strong fit for colleges, festivals and celebrations with a younger audience."
+  ],
+  "facts": [],
+  "highlights": [
+    {
+      "title": "Live bhajans",
+      "text": "Devotional songs performed by live vocalists and a full band — melodies faithful to the originals."
+    },
+    {
+      "title": "Modern arrangements",
+      "text": "Drums, keys, guitars and percussion reframe each bhajan for a concert stage."
+    },
+    {
+      "title": "The audience takes part",
+      "text": "Call-and-response and sing-along sections are built into the set."
+    },
+    {
+      "title": "Presented by Mohit Shewani",
+      "text": "Mohit anchors the evening, taking the room from a quiet opening to a full-voice finish."
+    }
+  ],
+  "suitedTo": [
+    "College festivals",
+    "Cultural festivals",
+    "Weddings and sangeet nights",
+    "Corporate cultural evenings",
+    "Community celebrations"
+  ],
+  "poster": "/assets/img/shows/bhajan-clubbing/poster.jpg",
+  "posterAlt": "The crowd at a Bhajan Clubbing night with hands raised",
+  "galleryRatio": "4/5",
+  "gallery": [
+    {
+      "src": "/assets/img/shows/bhajan-clubbing/mohit.jpg",
+      "alt": "Mohit Shewani presenting Bhajan Clubbing on stage with the band behind him"
+    },
+    {
+      "src": "/assets/img/shows/bhajan-clubbing/singers.jpg",
+      "alt": "Vocalists performing together at Bhajan Clubbing"
+    },
+    {
+      "src": "/assets/img/shows/bhajan-clubbing/crowd.jpg",
+      "alt": "Audience members singing along at the front barrier"
+    },
+    {
+      "src": "/assets/img/shows/bhajan-clubbing/stage.jpg",
+      "alt": "The Bhajan Clubbing stage and LED screen seen from the crowd"
+    },
+    {
+      "src": "/assets/img/shows/bhajan-clubbing/flute.jpg",
+      "alt": "Flautist performing at Bhajan Clubbing"
+    },
+    {
+      "src": "/assets/img/shows/bhajan-clubbing/vocalist.jpg",
+      "alt": "Vocalist singing at Bhajan Clubbing"
+    }
+  ],
+  "videos": [
+    {
+      "type": "youtube",
+      "id": "m-QYAzVKhKo",
+      "title": "Experience Bhajan Clubbing",
+      "poster": "/assets/img/shows/bhajan-clubbing/stage.jpg",
+      "ratio": "16/9"
+    },
+    {
+      "type": "file",
+      "src": "/assets/video/bhajan-clubbing-reel-1.mp4",
+      "title": "Reel: inside a Bhajan Clubbing night",
+      "poster": "/assets/img/shows/bhajan-clubbing/reel-1-poster.jpg",
+      "ratio": "9/16"
+    },
+    {
+      "type": "file",
+      "src": "/assets/video/bhajan-clubbing-reel-2.mp4",
+      "title": "Reel: the crowd takes over",
+      "poster": "/assets/img/shows/bhajan-clubbing/reel-2-poster.jpg",
+      "ratio": "9/16"
+    }
+  ],
+  "credits": "",
+  "performances": [],
+  "riderPdf": "",
+  "seoTitle": "Bhajan Clubbing — Live Bhajan Concert",
+  "seoDescription": "Bhajan Clubbing: traditional bhajans with contemporary arrangements, performed live as a sing-along concert. Book it for colleges, festivals and celebrations."
+}

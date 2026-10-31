@@ -1,0 +1,93 @@
+{
+  "order": 1,
+  "slug": "ai-film-making",
+  "name": "AI Film Making",
+  "short": "AI films",
+  "accent": "#9b8cff",
+  "tag": "Films from imagination",
+  "line": "Stories that cannot be filmed, made into films people watch to the end.",
+  "intro": "A period that has passed, a place that no longer exists, a god, a memory, an idea. We write, generate, sequence and score AI visuals into finished films — directed and edited like cinema, not assembled like a slideshow. It is the same method that puts the visuals on screen behind our live shows.",
+  "image": "/assets/img/work/partition-the-dark-voyage.jpg",
+  "imageAlt": "A steam train at a crowded station platform, a frame from an AI-generated film by the studio",
+  "seoTitle": "AI Film Making & AI Video Production",
+  "seoDescription": "Devansh Creative Arts makes AI films: historical and documentary series, festival and tribute films, music videos and LED visuals for stages and events.",
+  "offerings": [
+    {
+      "title": "Documentary and history films",
+      "text": "Heritage, migration, community and institutional stories told with period-accurate AI visuals and narration."
+    },
+    {
+      "title": "Festival and occasion films",
+      "text": "Short films for festivals, anniversaries and greetings, made in time for the date."
+    },
+    {
+      "title": "Music videos and song visuals",
+      "text": "Visual stories built around devotional, film and independent songs."
+    },
+    {
+      "title": "Brand and concept films",
+      "text": "Launch films, explainer stories and campaign pieces where a live shoot is impractical."
+    },
+    {
+      "title": "Stage and LED visuals",
+      "text": "Screen content timed to live music and narration, for shows, ceremonies and events."
+    }
+  ],
+  "outcomes": [
+    "Tell historical, tribute and concept stories without a location shoot.",
+    "Get film-quality visuals on timelines a conventional production cannot meet.",
+    "Fill LED walls and event screens with visuals made for your programme."
+  ],
+  "deliverables": [
+    "Story, script and visual direction",
+    "AI-generated scenes and sequences",
+    "Edit, music and sound design",
+    "Voice-over and narration",
+    "Versions for screen, social and LED walls"
+  ],
+  "suitedTo": [
+    "Community and cultural organisations",
+    "Brands and businesses",
+    "Musicians and labels",
+    "Institutions and trusts",
+    "Event and stage productions"
+  ],
+  "process": [
+    {
+      "title": "Story",
+      "text": "We agree what the film must say, who it is for and how long it runs."
+    },
+    {
+      "title": "Look",
+      "text": "We share a script and style frames, so you see the world of the film before it is made."
+    },
+    {
+      "title": "Generate and edit",
+      "text": "Scenes are generated, refined and cut together with music and sound."
+    },
+    {
+      "title": "Deliver",
+      "text": "You receive the final film in every format you need, from 4K to vertical."
+    }
+  ],
+  "faqs": [
+    {
+      "q": "What is AI film making?",
+      "a": "An AI film is made from visuals generated with AI tools instead of being shot with cameras. We still write, direct, edit, score and add sound to it like any other film. We use it for history, tribute, festival and concept films, and for the screen visuals in our live shows."
+    },
+    {
+      "q": "What AI films has Devansh Creative Arts made?",
+      "a": "Our work includes The Partition Chronicles, a four-part AI documentary series following one family through Partition; festival films for Janmashtami and Ganesh Chaturthi; song visuals for Ma and Janme Hai Ram Raghuraiyya; and Rakhi greetings for Sacho Satram. They are on our Work page."
+    },
+    {
+      "q": "Can AI films be shown on stage or on LED walls?",
+      "a": "Yes. Our own stage shows use AI visuals timed to live music and narration, and we deliver versions sized for LED walls, event screens, YouTube and vertical social video."
+    },
+    {
+      "q": "What do you need from us to start an AI film?",
+      "a": "The story or message, who it is for, the length you have in mind, your deadline, and any reference material such as photographs, scripts or a song."
+    }
+  ],
+  "workFilter": "ai-films",
+  "showreel": null
+}

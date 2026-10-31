@@ -1,0 +1,131 @@
+{
+  "seoTitle": "About Us & Founder Mohit Shewani",
+  "seoDescription": "Devansh Creative Arts, formerly Devansh Entertainment, was founded by Mohit Shewani in 2020. Live shows, AI films, production and events from one team.",
+  "eyebrow": "About",
+  "headline": "A live-show company that became a creative house",
+  "intro": "Devansh began in 2020 with stage productions that bring devotional and cultural stories to live audiences. More than 1,000 shows later, the same team makes AI films, produces films and stage work, and manages events — so in 2026 we took a name that says so: Devansh Creative Arts.",
+  "image": "/assets/img/about/audience.jpg",
+  "imageAlt": "The audience at a Devansh show",
+  "story": [
+    {
+      "heading": "It started on stage",
+      "text": [
+        "Our first work was live: productions built around music, narration and stories people already hold close. Gatha Shri Ram, Krishnayan, Journey of Sindhis, Bhajan Clubbing and Nation First each began as an idea for one evening and became shows we now take to stages across the country.",
+        "Performing that often shaped how we work. A live audience gives no second take, so planning, rehearsal and technical preparation matter as much as the idea."
+      ]
+    },
+    {
+      "heading": "Then the screen, the studio and the event",
+      "text": [
+        "Every production needed film for its screens, artwork for its posters and a campaign to fill its seats. We built those skills in-house — including AI film making, which now provides the visuals behind our performances and stands as work of its own.",
+        "Organisers and organisations began asking us to do the same for them, and to run the events our shows were part of. Devansh Creative Arts brings all of it under one name."
+      ]
+    }
+  ],
+  "areasHeading": "Four areas, one team",
+  "identity": {
+    "eyebrow": "Brand identity",
+    "heading": "One identity. Three distinct cues.",
+    "text": "A powerful, memorable mark that balances cultural energy with corporate confidence.",
+    "cues": [
+      {
+        "title": "The D mark",
+        "text": "A geometric letter D creates a distinctive entry point to the wordmark and a standalone icon."
+      },
+      {
+        "title": "Orange energy",
+        "text": "The orange form suggests a creative spark, stage light and momentum, with a warm cultural association."
+      },
+      {
+        "title": "The A accent",
+        "text": "A precise triangular orange inset echoes focus, direction and the act of creation."
+      }
+    ],
+    "colours": [
+      {
+        "name": "Creative Orange",
+        "hex": "#F4511E",
+        "note": "Energy / recognition"
+      },
+      {
+        "name": "Signature Black",
+        "hex": "#101010",
+        "note": "Authority / contrast"
+      },
+      {
+        "name": "Warm Ivory",
+        "hex": "#F4F2EE",
+        "note": "Space / refinement"
+      },
+      {
+        "name": "Pure White",
+        "hex": "#FFFFFF",
+        "note": "Clarity / simplicity"
+      }
+    ]
+  },
+  "founder": {
+    "eyebrow": "Founder",
+    "name": "Mohit Shewani",
+    "role": "Founder, Devansh Creative Arts",
+    "image": "/assets/img/about/mohit-shewani.jpg",
+    "imageAlt": "Mohit Shewani on stage",
+    "text": [
+      "Mohit Shewani founded Devansh and remains at the centre of its productions. An actor and speaker, he narrates Journey of Sindhis and presents Bhajan Clubbing on stage, and leads the creative direction of each show.",
+      "His interest is in making traditional stories work for a present-day audience — using live music, contemporary staging and digital tools such as AI visuals, without changing what the stories mean.",
+      "For organisers and clients, Mohit is also the direct point of contact, from the first conversation to the final performance, film or event."
+    ],
+    "roles": [
+      "Storyteller",
+      "Narrator and presenter",
+      "Creative director"
+    ],
+    "jobTitle": "Founder & Creative Director"
+  },
+  "team": [
+    {
+      "name": "Name to be added",
+      "role": "AI Film Making lead"
+    },
+    {
+      "name": "Name to be added",
+      "role": "Production lead"
+    },
+    {
+      "name": "Name to be added",
+      "role": "Event Management lead"
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Is Devansh Creative Arts the same company as Devansh Entertainment?",
+      "a": "Yes. Devansh Entertainment is now Devansh Creative Arts. It has the same founder, team and shows, and the new name covers our AI film making, production and event management work as well."
+    },
+    {
+      "q": "Who founded Devansh Creative Arts?",
+      "a": "Mohit Shewani founded the company in 2020. He is its creative director, narrates Journey of Sindhis and presents Bhajan Clubbing on stage."
+    },
+    {
+      "q": "What does Devansh Creative Arts do?",
+      "a": "Four things: live devotional, cultural and patriotic shows; AI film making; film, video and stage production; and event management."
+    },
+    {
+      "q": "How many shows has Devansh performed?",
+      "a": "More than 1,000 live shows since 2020."
+    }
+  ],
+  "principles": [
+    {
+      "title": "Prepared",
+      "text": "Technical requirements, schedules and responsibilities are agreed before the day, not on it."
+    },
+    {
+      "title": "Made in-house",
+      "text": "Scripts, visuals, films and design come from our own team, so the work stays consistent."
+    },
+    {
+      "title": "Clear about what we deliver",
+      "text": "You know what you are getting, when, and who to call."
+    }
+  ]
+}

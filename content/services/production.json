@@ -1,0 +1,89 @@
+{
+  "order": 2,
+  "slug": "production",
+  "name": "Production",
+  "short": "Production",
+  "accent": "#e8b04a",
+  "tag": "From idea to final cut",
+  "line": "Film, video and stage production — one team from the first idea to the final cut or curtain.",
+  "intro": "We have produced our own stage shows, their films and their campaigns for years. Production brings that work to clients: brand and event films, social video, show production and the creative that goes with it, handled by one team with one point of contact.",
+  "image": "/assets/img/shows/journey-of-sindhis/band.jpg",
+  "imageAlt": "Musicians performing on a lit stage during a Devansh production",
+  "seoTitle": "Film, Video & Stage Production",
+  "seoDescription": "Production by Devansh Creative Arts: brand and event films, social video, stage and show production, branding and campaign creative.",
+  "offerings": [
+    {
+      "title": "Brand and corporate films",
+      "text": "Films that explain what an organisation does, launch something new or record an important moment."
+    },
+    {
+      "title": "Event films and live coverage",
+      "text": "Multi-camera coverage and same-week edits, so an event keeps working after the day."
+    },
+    {
+      "title": "Reels and social video",
+      "text": "Short-form video made for each platform, from single reels to monthly content."
+    },
+    {
+      "title": "Stage and show production",
+      "text": "Concept, script, music, visuals and staging for a new live production — the way we build our own shows."
+    },
+    {
+      "title": "Branding and campaign creative",
+      "text": "Identities, posters and campaign assets that carry the same story across print, screen and stage."
+    }
+  ],
+  "outcomes": [
+    "Explain what you do in a film people will watch to the end.",
+    "Leave with footage your sales, HR and social teams can reuse for months.",
+    "Launch a show, product or campaign with one consistent look and message."
+  ],
+  "deliverables": [
+    "Concept and script",
+    "Shoot planning and crew",
+    "Edit, colour and sound",
+    "Cut-downs for social media",
+    "Posters, identity and campaign assets"
+  ],
+  "suitedTo": [
+    "Brands and businesses",
+    "Institutions and colleges",
+    "Community organisations",
+    "Artists and performers",
+    "Event organisers"
+  ],
+  "process": [
+    {
+      "title": "Brief",
+      "text": "You tell us the goal, the audience, the timeline and any constraints."
+    },
+    {
+      "title": "Proposal",
+      "text": "We come back with an approach, a schedule and a cost."
+    },
+    {
+      "title": "Production",
+      "text": "We shoot, build and edit, sharing drafts at agreed points."
+    },
+    {
+      "title": "Delivery",
+      "text": "You receive final files in the formats you need, ready to publish."
+    }
+  ],
+  "faqs": [
+    {
+      "q": "What does production include?",
+      "a": "For films and video: concept, script, shoot, edit, colour, sound and short versions for social media. For stage work: concept, script, music, visuals and staging. We can also design the identity, posters and campaign assets that go with it."
+    },
+    {
+      "q": "Can you produce a stage show for our organisation?",
+      "a": "Yes. We build commissioned productions the same way we built our own five touring shows. Tell us the occasion, the audience and the message, and we will propose an approach."
+    },
+    {
+      "q": "Do you film events?",
+      "a": "Yes. We offer multi-camera event coverage, with a highlights film and short reels for social media."
+    }
+  ],
+  "workFilter": "production",
+  "showreel": null
+}

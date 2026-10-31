@@ -1,0 +1,111 @@
+{
+  "order": 2,
+  "slug": "journey-of-sindhis",
+  "name": "Journey of Sindhis",
+  "tagline": "Sindh, Sindhi and Sindhyat",
+  "accent": "#c2372f",
+  "summary": "A live musical that follows the Sindhi community from the independence movement and Partition to the present day, narrated by Mohit Shewani.",
+  "description": [
+    "Journey of Sindhis is a live musical show about the Sindhi community — its history, culture, food, rituals, art and literature. Mohit Shewani narrates the story on stage, with singers and a live band performing couplets, verses, hymns and Sindhi songs.",
+    "The show moves through five acts: the community's part in the independence movement, Partition and displacement, the years of rebuilding, Sindhi culture and traditions, and a closing set of youth-oriented music. Archive imagery and AI visuals run on screen throughout."
+  ],
+  "facts": [
+    {
+      "value": "16",
+      "label": "Artists performing live"
+    },
+    {
+      "value": "11–12",
+      "label": "Instruments on stage"
+    },
+    {
+      "value": "5",
+      "label": "Acts, from the freedom movement to today"
+    }
+  ],
+  "highlights": [
+    {
+      "title": "Independence and Partition",
+      "text": "The opening acts cover the Sindhi contribution to the freedom movement and the displacement that followed in 1947."
+    },
+    {
+      "title": "Rebuilding",
+      "text": "How families started again after Partition — the work, the persistence and the identity that came out of it."
+    },
+    {
+      "title": "Culture and traditions",
+      "text": "Rituals, cuisine, art and literature brought to the stage with live music and AI visuals."
+    },
+    {
+      "title": "Music for a younger audience",
+      "text": "The final act is a live band set that puts Sindhi songs in a contemporary arrangement."
+    }
+  ],
+  "suitedTo": [
+    "Sindhi associations and panchayats",
+    "Cheti Chand and community festivals",
+    "Cultural academies and trusts",
+    "Heritage and literature events"
+  ],
+  "poster": "/assets/img/shows/journey-of-sindhis/poster.jpg",
+  "posterAlt": "Mohit Shewani and the cast of Journey of Sindhis on stage in front of a red-lit LED screen",
+  "posterFocus": "40% 50%",
+  "gallery": [
+    {
+      "src": "/assets/img/shows/journey-of-sindhis/narration.jpg",
+      "alt": "Mohit Shewani narrating Journey of Sindhis on stage"
+    },
+    {
+      "src": "/assets/img/shows/journey-of-sindhis/auditorium.jpg",
+      "alt": "Mohit Shewani addressing a full auditorium from the stage"
+    },
+    {
+      "src": "/assets/img/shows/journey-of-sindhis/tabla.jpg",
+      "alt": "Tabla and dholak players performing live"
+    },
+    {
+      "src": "/assets/img/shows/journey-of-sindhis/archive-screen.jpg",
+      "alt": "Archive photographs on the LED screen above the performers"
+    },
+    {
+      "src": "/assets/img/shows/journey-of-sindhis/band.jpg",
+      "alt": "Guitarist, drummer and vocalists during the closing music set"
+    },
+    {
+      "src": "/assets/img/shows/journey-of-sindhis/audience.jpg",
+      "alt": "A full auditorium watching Journey of Sindhis"
+    }
+  ],
+  "videos": [],
+  "credits": "By Mohit Shewani · Writer: Khiman U Mulani · Script transliteration: Bhagwan Babani",
+  "performances": [
+    {
+      "date": "3 Aug 2024",
+      "city": "Mumbai",
+      "host": "Federation of World Sindhi Association"
+    },
+    {
+      "date": "2 Sep 2024",
+      "city": "Vadodara",
+      "host": "Ishwaribai Buxani Family Trust"
+    },
+    {
+      "date": "5 Sep 2024",
+      "city": "Chandarpur",
+      "host": "Maharashtra Rajya Sindhi Sahitya Akademi, Mumbai"
+    },
+    {
+      "date": "15 Sep 2024",
+      "city": "Bhopal",
+      "host": "Devansh Foundation"
+    },
+    {
+      "date": "30 Sep 2024",
+      "city": "Rewa",
+      "host": "Sindhu Youth Wing, Pujya Sindhi Central Panchayat"
+    }
+  ],
+  "riderPdf": "",
+  "seoTitle": "Journey of Sindhis — Sindhi Live Musical",
+  "seoDescription": "Journey of Sindhis: a live musical on Sindhi history and culture, narrated by Mohit Shewani with 16 artists on stage. Book it for your association or festival."
+}

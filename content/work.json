@@ -1,0 +1,234 @@
+{
+  "categories": [
+    {
+      "id": "live-shows",
+      "label": "Live Shows"
+    },
+    {
+      "id": "ai-films",
+      "label": "AI Films"
+    },
+    {
+      "id": "production",
+      "label": "Production"
+    },
+    {
+      "id": "events",
+      "label": "Events"
+    }
+  ],
+  "items": [
+    {
+      "category": "live-shows",
+      "title": "Journey of Sindhis",
+      "description": "Live musical on Sindhi history and culture, narrated by Mohit Shewani with 16 artists on stage.",
+      "image": "/assets/img/shows/journey-of-sindhis/poster.jpg",
+      "alt": "The cast of Journey of Sindhis performing in front of a red-lit LED screen",
+      "link": "/shows/journey-of-sindhis/",
+      "featured": true
+    },
+    {
+      "category": "live-shows",
+      "title": "Bhajan Clubbing",
+      "description": "Traditional bhajans with contemporary arrangements, staged as a participatory live concert.",
+      "image": "/assets/img/shows/bhajan-clubbing/poster.jpg",
+      "alt": "The crowd at a Bhajan Clubbing night with hands raised",
+      "link": "/shows/bhajan-clubbing/",
+      "featured": true,
+      "shape": "tall"
+    },
+    {
+      "category": "live-shows",
+      "title": "Krishnayan",
+      "description": "Live musical and visual experience on the life and wisdom of Lord Krishna, with a 23-member band.",
+      "image": "/assets/img/shows/krishnayan/poster.jpg",
+      "alt": "Krishnayan show artwork of Lord Krishna playing the flute",
+      "link": "/shows/krishnayan/",
+      "featured": true,
+      "shape": "tall"
+    },
+    {
+      "category": "live-shows",
+      "title": "Journey of Sindhis — full house",
+      "description": "The audience during a Journey of Sindhis performance.",
+      "image": "/assets/img/shows/journey-of-sindhis/audience.jpg",
+      "alt": "A full auditorium watching Journey of Sindhis",
+      "link": "/shows/journey-of-sindhis/"
+    },
+    {
+      "category": "live-shows",
+      "title": "Experience Bhajan Clubbing",
+      "description": "A film of the show: the build, the sound and the crowd.",
+      "image": "/assets/img/shows/bhajan-clubbing/stage.jpg",
+      "alt": "The Bhajan Clubbing stage seen from the crowd",
+      "video": {
+        "type": "youtube",
+        "id": "m-QYAzVKhKo"
+      }
+    },
+    {
+      "category": "production",
+      "title": "Bhajan Clubbing — event reel",
+      "description": "Vertical reel cut from live show footage for social media.",
+      "image": "/assets/img/shows/bhajan-clubbing/reel-1-poster.jpg",
+      "alt": "Mohit Shewani singing on stage, from the Bhajan Clubbing reel",
+      "video": {
+        "type": "file",
+        "src": "/assets/video/bhajan-clubbing-reel-1.mp4",
+        "ratio": "9/16"
+      },
+      "shape": "tall"
+    },
+    {
+      "category": "production",
+      "title": "Bhajan Clubbing — crowd reel",
+      "description": "A second reel from the same night, built around the audience.",
+      "image": "/assets/img/shows/bhajan-clubbing/reel-2-poster.jpg",
+      "alt": "Two vocalists on stage, from the Bhajan Clubbing reel",
+      "video": {
+        "type": "file",
+        "src": "/assets/video/bhajan-clubbing-reel-2.mp4",
+        "ratio": "9/16"
+      },
+      "shape": "tall"
+    },
+    {
+      "category": "production",
+      "title": "Brand or corporate film",
+      "description": "Project film and details to be added.",
+      "image": "",
+      "placeholder": true
+    },
+    {
+      "category": "production",
+      "title": "Branding or campaign project",
+      "description": "Identity or campaign creative to be added.",
+      "image": "",
+      "placeholder": true
+    },
+    {
+      "category": "ai-films",
+      "title": "The Partition Chronicles 01 — It Begins",
+      "description": "Opening film of a four-part AI documentary series following one family through Partition.",
+      "image": "/assets/img/work/partition-it-begins.jpg",
+      "alt": "A crowd celebrating with Indian flags in a town street, from an AI-generated film",
+      "video": {
+        "type": "drive",
+        "id": "1UP5nHReNova-ZbP_UFm3ydT_VTr3L5Lb"
+      },
+      "featured": true,
+      "shape": "wide"
+    },
+    {
+      "category": "ai-films",
+      "title": "The Partition Chronicles 02 — Dadaji's Flashback",
+      "description": "Part two: a grandfather's memory of the home he left.",
+      "image": "/assets/img/work/partition-dadajis-flashback.jpg",
+      "alt": "An elderly couple beside a sleeping child, from an AI-generated film",
+      "video": {
+        "type": "drive",
+        "id": "1IApMjYNmIBdfAc7hTDMpiSt3ReSq9hgu"
+      }
+    },
+    {
+      "category": "ai-films",
+      "title": "The Partition Chronicles 03 — The Dark Voyage",
+      "description": "Part three: the crossing.",
+      "image": "/assets/img/work/partition-the-dark-voyage.jpg",
+      "alt": "A steam train at a crowded station platform, from an AI-generated film",
+      "video": {
+        "type": "drive",
+        "id": "1_OgbVTxvKgTxXawZcRxyONm4qq2q9ttt"
+      },
+      "featured": true
+    },
+    {
+      "category": "ai-films",
+      "title": "The Partition Chronicles 04 — The Comeback of Sindhis",
+      "description": "Part four: rebuilding after displacement.",
+      "image": "/assets/img/work/partition-the-comeback.jpg",
+      "alt": "Women rolling papad together in a sunlit room, from an AI-generated film",
+      "video": {
+        "type": "drive",
+        "id": "1hXvpIrqRBIOPrtq3P0sicQu8G7j7W5Ah"
+      }
+    },
+    {
+      "category": "ai-films",
+      "title": "Ma",
+      "description": "AI visuals for a song about mothers.",
+      "image": "/assets/img/work/ma.jpg",
+      "alt": "A mother holding her newborn in a hospital bed, from an AI-generated film",
+      "video": {
+        "type": "drive",
+        "id": "18Pu722kyLaI_wMzQdp11J0uieB48pohS"
+      },
+      "featured": true
+    },
+    {
+      "category": "ai-films",
+      "title": "Shri Krishna Janmashtami",
+      "description": "Festival film released for Janmashtami.",
+      "image": "/assets/img/work/janmashtami.jpg",
+      "alt": "Aerial view of a goshala at sunrise, from an AI-generated film",
+      "video": {
+        "type": "drive",
+        "id": "1YIrs_6zph4KEm6un9tSt0rVP2xUNTVNi"
+      }
+    },
+    {
+      "category": "ai-films",
+      "title": "Janme Hai Ram Raghuraiyya",
+      "description": "AI visuals for a devotional song.",
+      "image": "/assets/img/work/janme-hai-ram.jpg",
+      "alt": "A palace interior lit from above, from an AI-generated film",
+      "video": {
+        "type": "drive",
+        "id": "1CGs7hoWaZkGml_JdeeyAQl_b8SVQpJ7B"
+      }
+    },
+    {
+      "category": "ai-films",
+      "title": "Ganesh Chaturthi",
+      "description": "Festival film released for Ganesh Chaturthi.",
+      "image": "/assets/img/work/ganesh-chaturthi.jpg",
+      "alt": "A lakeside temple at sunset, from an AI-generated film",
+      "video": {
+        "type": "drive",
+        "id": "1HVXNySigbLocCFp2U9vFAqzINtldwr3_"
+      }
+    },
+    {
+      "category": "ai-films",
+      "title": "Sacho Satram — Rakhi Wishes",
+      "description": "Rakhi-season greeting film.",
+      "image": "/assets/img/work/sacho-satram-rakhi.jpg",
+      "alt": "A golden temple complex at dusk, from an AI-generated film",
+      "video": {
+        "type": "drive",
+        "id": "1CByrI0khXqx8zYgqcR7Z7B7GDP_hNWu0"
+      }
+    },
+    {
+      "category": "events",
+      "title": "Cultural or festival event",
+      "description": "Event photographs and details to be added.",
+      "image": "",
+      "placeholder": true
+    },
+    {
+      "category": "events",
+      "title": "Corporate or institutional event",
+      "description": "Event photographs and details to be added.",
+      "image": "",
+      "placeholder": true
+    },
+    {
+      "category": "events",
+      "title": "Community gathering",
+      "description": "Event photographs and details to be added.",
+      "image": "",
+      "placeholder": true
+    }
+  ]
+}

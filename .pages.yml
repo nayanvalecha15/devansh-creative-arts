@@ -1,0 +1,1217 @@
+# ============================================================================
+#  Pages CMS configuration — the editing dashboard for devanshcreativearts.com
+#  Open https://app.pagescms.org, sign in with GitHub and choose this repository.
+#  Every save is a commit; Netlify rebuilds and publishes the site in ~1 minute.
+#  See EDITING-GUIDE.md for how to use it.
+# ============================================================================
+
+
+media:
+  input: src/assets/img
+  output: /assets/img
+  extensions:
+  - jpg
+  - jpeg
+  - png
+  - webp
+  - svg
+  - gif
+content:
+- name: blog
+  label: Stories (blog)
+  type: collection
+  path: content/blog
+  format: json
+  filename: '{year}-{month}-{day}-{primary}.json'
+  view:
+    primary: title
+    fields:
+    - title
+    - date
+    - category
+    - draft
+    sort:
+    - date
+    default:
+      sort: date
+      order: desc
+  fields:
+  - name: title
+    label: Title
+    type: string
+    required: true
+    description: Write it the way people search, e.g. 'How we made The Partition Chronicles with AI'.
+  - name: date
+    label: Publish date
+    type: date
+    required: true
+  - name: category
+    label: Category
+    type: select
+    options:
+      values:
+      - Shows
+      - AI Films
+      - Production
+      - Events
+      - News
+  - name: summary
+    label: Short summary
+    type: text
+    description: 1–2 sentences. Shown on the Stories page and in Google.
+  - name: image
+    label: Cover image
+    type: image
+    description: Landscape, at least 1200 px wide, under 500 KB.
+  - name: imageAlt
+    label: Cover image description
+    type: string
+    description: Describe the picture for blind visitors and Google, e.g. 'Krishnayan band on stage in Indore'.
+  - name: body
+    label: Article
+    type: rich-text
+    required: true
+    description: Use headings (H2) for sections. Link to the relevant show or service page.
+  - name: faqs
+    label: Questions & answers (FAQ)
+    description: Shown on the page and read by Google and AI assistants. Write real questions customers ask, answered in 1–3 plain sentences.
+    type: object
+    list: true
+    fields:
+    - name: q
+      label: Question
+      type: string
+      required: true
+    - name: a
+      label: Answer
+      type: text
+      required: true
+  - name: author
+    label: Author
+    type: string
+    default: Mohit Shewani
+  - name: slug
+    label: Web address (optional)
+    type: string
+    description: Leave empty to make it from the title. Do not change after publishing — links to the old address would break.
+  - name: seoTitle
+    label: Google title
+    type: string
+    description: Shown in Google results and the browser tab. Keep under about 40 characters — " | Devansh Creative Arts" is added automatically.
+  - name: seoDescription
+    label: Google description
+    type: text
+    description: The grey summary under the title in Google. Aim for 120–155 characters.
+  - name: draft
+    label: Draft (hide from the website)
+    type: boolean
+    default: false
+- name: shows
+  label: Live shows
+  type: collection
+  path: content/shows
+  format: json
+  filename: '{primary}.json'
+  view:
+    primary: name
+    fields:
+    - name
+    - order
+    - hidden
+    sort:
+    - order
+    default:
+      sort: order
+      order: asc
+  fields:
+  - name: name
+    label: Show name
+    type: string
+    required: true
+  - name: order
+    label: Position in lists
+    type: number
+    description: 1 = first.
+  - name: hidden
+    label: Hide this show from the website
+    type: boolean
+    default: false
+  - name: slug
+    label: Web address
+    type: string
+    description: e.g. krishnayan → /shows/krishnayan/. Leave empty for a new show; do not change an existing one.
+  - name: tagline
+    label: Tagline
+    type: string
+  - name: summary
+    label: Short summary
+    type: text
+  - name: description
+    label: Description paragraphs
+    type: text
+    list: true
+  - name: poster
+    label: Main photo
+    type: image
+    description: Portrait photo works best (4:5).
+  - name: posterAlt
+    label: Main photo description
+    type: string
+  - name: posterFocus
+    label: Photo focus point (advanced)
+    type: string
+    description: CSS position, e.g. '50% 30%'. Leave empty if unsure.
+  - name: facts
+    label: Key figures
+    type: object
+    list: true
+    fields:
+    - name: value
+      label: Number or value
+      type: string
+      description: Only figures you can stand behind.
+    - name: label
+      label: Label
+      type: string
+  - name: highlights
+    label: Highlights
+    type: object
+    list: true
+    fields:
+    - name: title
+      label: Title
+      type: string
+    - name: text
+      label: Text
+      type: text
+  - name: suitedTo
+    label: Suited to
+    type: string
+    list: true
+  - name: gallery
+    label: Photo gallery
+    type: object
+    list: true
+    fields:
+    - name: src
+      label: Photo
+      type: image
+    - name: alt
+      label: Photo description
+      type: string
+  - name: galleryRatio
+    label: Gallery photo shape
+    type: select
+    options:
+      values:
+      - 4/3
+      - 3/2
+      - 1/1
+      - 4/5
+  - name: videos
+    label: Videos
+    type: object
+    list: true
+    fields:
+    - name: type
+      label: Where the video is hosted
+      type: select
+      options:
+        values:
+        - youtube
+        - drive
+        - file
+      description: youtube = YouTube video ID · drive = Google Drive file ID (shared as 'Anyone with the link') · file = an MP4 in /assets/video/
+    - name: id
+      label: YouTube or Drive ID
+      type: string
+      description: e.g. m-QYAzVKhKo — the code at the end of the YouTube link
+    - name: src
+      label: MP4 file path (only for type 'file')
+      type: string
+    - name: title
+      label: Video title
+      type: string
+    - name: poster
+      label: Cover image
+      type: image
+    - name: ratio
+      label: Shape
+      type: select
+      options:
+        values:
+        - 16/9
+        - 9/16
+        - 4/5
+        - 1/1
+      default: 16/9
+  - name: performances
+    label: Previous performances
+    type: object
+    list: true
+    fields:
+    - name: date
+      label: Date
+      type: string
+      description: e.g. Jan 2026
+    - name: city
+      label: City
+      type: string
+    - name: host
+      label: Host / organiser
+      type: string
+      description: Only with the host's permission.
+  - name: credits
+    label: Credits line
+    type: string
+  - name: riderPdf
+    label: Technical rider PDF path
+    type: string
+  - name: accent
+    label: Accent colour
+    type: string
+    description: 'Hex colour, e.g. #3b7bdc'
+  - name: altNames
+    label: Other names / spellings
+    type: string
+    list: true
+    description: e.g. Krishnaayan — helps people who search a different spelling.
+  - name: seoTitle
+    label: Google title
+    type: string
+    description: Shown in Google results and the browser tab. Keep under about 40 characters — " | Devansh Creative Arts" is added automatically.
+  - name: seoDescription
+    label: Google description
+    type: text
+    description: The grey summary under the title in Google. Aim for 120–155 characters.
+- name: services
+  label: Services (AI Film Making, Production, Event Management)
+  type: collection
+  path: content/services
+  format: json
+  filename: '{primary}.json'
+  view:
+    primary: name
+    fields:
+    - name
+    - order
+    sort:
+    - order
+    default:
+      sort: order
+      order: asc
+  fields:
+  - name: name
+    label: Service name
+    type: string
+    required: true
+  - name: order
+    label: Position in lists
+    type: number
+  - name: slug
+    label: Web address
+    type: string
+    description: e.g. production → /production/. Do not change for an existing service.
+  - name: short
+    label: Short name
+    type: string
+  - name: tag
+    label: Small heading above the title
+    type: string
+  - name: line
+    label: One-line promise
+    type: text
+  - name: intro
+    label: Introduction
+    type: text
+  - name: image
+    label: Main photo
+    type: image
+  - name: imageAlt
+    label: Main photo description
+    type: string
+  - name: offerings
+    label: What we do (cards)
+    type: object
+    list: true
+    fields:
+    - name: title
+      label: Title
+      type: string
+    - name: text
+      label: Text
+      type: text
+  - name: outcomes
+    label: What it helps you achieve
+    type: text
+    list: true
+  - name: deliverables
+    label: What you get
+    type: string
+    list: true
+  - name: suitedTo
+    label: Suited to
+    type: string
+    list: true
+  - name: process
+    label: How a project runs (steps)
+    type: object
+    list: true
+    fields:
+    - name: title
+      label: Title
+      type: string
+    - name: text
+      label: Text
+      type: text
+  - name: faqs
+    label: Questions & answers (FAQ)
+    description: Shown on the page and read by Google and AI assistants. Write real questions customers ask, answered in 1–3 plain sentences.
+    type: object
+    list: true
+    fields:
+    - name: q
+      label: Question
+      type: string
+      required: true
+    - name: a
+      label: Answer
+      type: text
+      required: true
+  - name: workFilter
+    label: Portfolio category shown on this page
+    type: select
+    options:
+      values:
+      - live-shows
+      - ai-films
+      - production
+      - events
+  - name: showreel
+    label: Showreel video
+    type: object
+    fields:
+    - name: type
+      label: Where the video is hosted
+      type: select
+      options:
+        values:
+        - youtube
+        - drive
+        - file
+      description: youtube = YouTube video ID · drive = Google Drive file ID (shared as 'Anyone with the link') · file = an MP4 in /assets/video/
+    - name: id
+      label: YouTube or Drive ID
+      type: string
+      description: e.g. m-QYAzVKhKo — the code at the end of the YouTube link
+    - name: src
+      label: MP4 file path (only for type 'file')
+      type: string
+    - name: title
+      label: Video title
+      type: string
+    - name: poster
+      label: Cover image
+      type: image
+    - name: ratio
+      label: Shape
+      type: select
+      options:
+        values:
+        - 16/9
+        - 9/16
+        - 4/5
+        - 1/1
+      default: 16/9
+  - name: accent
+    label: Accent colour
+    type: string
+    description: 'Hex colour for numbers and tags, e.g. #9b8cff'
+  - name: seoTitle
+    label: Google title
+    type: string
+    description: Shown in Google results and the browser tab. Keep under about 40 characters — " | Devansh Creative Arts" is added automatically.
+  - name: seoDescription
+    label: Google description
+    type: text
+    description: The grey summary under the title in Google. Aim for 120–155 characters.
+- name: work
+  label: Portfolio (Our Work)
+  type: file
+  path: content/work.json
+  format: json
+  fields:
+  - name: items
+    label: Portfolio items
+    description: Drag to reorder. Only add real projects — no invented clients or results.
+    type: object
+    list: true
+    fields:
+    - name: title
+      label: Title
+      type: string
+      required: true
+    - name: category
+      label: Category
+      type: select
+      required: true
+      options:
+        values:
+        - live-shows
+        - ai-films
+        - production
+        - events
+    - name: description
+      label: Description
+      type: text
+    - name: image
+      label: Thumbnail
+      type: image
+    - name: alt
+      label: Thumbnail description
+      type: string
+    - name: video
+      label: Video (optional — opens in a player)
+      type: object
+      fields:
+      - name: type
+        label: Where the video is hosted
+        type: select
+        options:
+          values:
+          - youtube
+          - drive
+          - file
+        description: youtube = YouTube video ID · drive = Google Drive file ID (shared as 'Anyone with the link') · file = an MP4 in /assets/video/
+      - name: id
+        label: YouTube or Drive ID
+        type: string
+        description: e.g. m-QYAzVKhKo — the code at the end of the YouTube link
+      - name: src
+        label: MP4 file path (only for type 'file')
+        type: string
+      - name: title
+        label: Video title
+        type: string
+      - name: poster
+        label: Cover image
+        type: image
+      - name: ratio
+        label: Shape
+        type: select
+        options:
+          values:
+          - 16/9
+          - 9/16
+          - 4/5
+          - 1/1
+        default: 16/9
+    - name: link
+      label: Link to a page instead (optional)
+      type: string
+      description: e.g. /shows/krishnayan/
+    - name: featured
+      label: Show on the home page
+      type: boolean
+    - name: shape
+      label: Tile shape
+      type: select
+      options:
+        values:
+        - ''
+        - tall
+        - wide
+    - name: placeholder
+      label: Placeholder ("media to be added")
+      type: boolean
+  - name: categories
+    label: Category names (advanced)
+    type: object
+    list: true
+    fields:
+    - name: id
+      label: Code (do not change)
+      type: string
+    - name: label
+      label: Name shown on the filter button
+      type: string
+- name: page-home
+  label: 'Page: Home'
+  type: file
+  path: content/pages/home.json
+  format: json
+  fields:
+  - name: seoTitle
+    label: Google title
+    type: string
+    description: Shown in Google results and the browser tab. Keep under about 40 characters — " | Devansh Creative Arts" is added automatically.
+  - name: seoDescription
+    label: Google description
+    type: text
+    description: The grey summary under the title in Google. Aim for 120–155 characters.
+  - name: hero
+    label: Top banner
+    type: object
+    fields:
+    - name: eyebrow
+      label: Small line above the headline
+      type: string
+    - name: headline
+      label: Headline (white)
+      type: string
+    - name: headlineSecond
+      label: Headline (orange)
+      type: string
+    - name: text
+      label: Intro text
+      type: text
+    - name: image
+      label: Background photo
+      type: image
+    - name: imageAlt
+      label: Photo description
+      type: string
+    - name: primary
+      label: Orange button text
+      type: string
+    - name: secondary
+      label: Light button text
+      type: string
+  - name: areas
+    label: '''Four ways to work with us'''
+    type: object
+    fields:
+    - name: eyebrow
+      label: Small heading
+      type: string
+    - name: heading
+      label: Heading
+      type: string
+    - name: text
+      label: Text
+      type: text
+    - name: showsCard
+      label: Live Shows card
+      type: object
+      fields:
+      - name: tag
+        label: Small heading
+        type: string
+      - name: line
+        label: Text
+        type: text
+      - name: image
+        label: Photo
+        type: image
+  - name: credibility
+    label: Big number section
+    type: object
+    fields:
+    - name: number
+      label: Big number
+      type: string
+    - name: label
+      label: Label under the number
+      type: string
+    - name: text
+      label: Text
+      type: text
+    - name: facts
+      label: Smaller figures
+      type: object
+      list: true
+      fields:
+      - name: value
+        label: Value
+        type: string
+      - name: label
+        label: Label
+        type: string
+  - name: showsSection
+    label: Selected shows
+    type: object
+    fields:
+    - name: eyebrow
+      label: Small heading
+      type: string
+    - name: heading
+      label: Heading
+      type: string
+    - name: text
+      label: Text
+      type: text
+    - name: featured
+      label: Shows to feature (web addresses)
+      type: string
+      list: true
+      description: e.g. krishnayan, bhajan-clubbing
+    - name: link
+      label: Link text
+      type: string
+  - name: filmsSection
+    label: Selected AI films
+    type: object
+    fields:
+    - name: eyebrow
+      label: Small heading
+      type: string
+    - name: heading
+      label: Heading
+      type: string
+    - name: text
+      label: Text
+      type: text
+    - name: link
+      label: Link text
+      type: string
+  - name: rename
+    label: Brand story / new name section
+    type: object
+    fields:
+    - name: eyebrow
+      label: Small heading
+      type: string
+    - name: heading
+      label: Heading
+      type: string
+    - name: text
+      label: Paragraphs
+      type: text
+      list: true
+  - name: contactSection
+    label: Contact section
+    type: object
+    fields:
+    - name: heading
+      label: Heading
+      type: string
+    - name: text
+      label: Text
+      type: text
+- name: page-about
+  label: 'Page: About'
+  type: file
+  path: content/pages/about.json
+  format: json
+  fields:
+  - name: seoTitle
+    label: Google title
+    type: string
+    description: Shown in Google results and the browser tab. Keep under about 40 characters — " | Devansh Creative Arts" is added automatically.
+  - name: seoDescription
+    label: Google description
+    type: text
+    description: The grey summary under the title in Google. Aim for 120–155 characters.
+  - name: eyebrow
+    label: Small heading
+    type: string
+  - name: headline
+    label: Headline
+    type: string
+  - name: intro
+    label: Introduction
+    type: text
+  - name: image
+    label: Top photo
+    type: image
+  - name: imageAlt
+    label: Photo description
+    type: string
+  - name: story
+    label: Story blocks
+    type: object
+    list: true
+    fields:
+    - name: heading
+      label: Heading
+      type: string
+    - name: text
+      label: Paragraphs
+      type: text
+      list: true
+  - name: areasHeading
+    label: '''What we do'' heading'
+    type: string
+  - name: identity
+    label: Brand identity section
+    type: object
+    fields:
+    - name: eyebrow
+      label: Small heading
+      type: string
+    - name: heading
+      label: Heading
+      type: string
+    - name: text
+      label: Text
+      type: text
+    - name: cues
+      label: Logo ideas
+      type: object
+      list: true
+      fields:
+      - name: title
+        label: Title
+        type: string
+      - name: text
+        label: Text
+        type: text
+    - name: colours
+      label: Brand colours
+      type: object
+      list: true
+      fields:
+      - name: name
+        label: Name
+        type: string
+      - name: hex
+        label: Hex code
+        type: string
+      - name: note
+        label: Meaning
+        type: string
+  - name: founder
+    label: Founder
+    type: object
+    fields:
+    - name: eyebrow
+      label: Small heading
+      type: string
+    - name: name
+      label: Name
+      type: string
+    - name: role
+      label: Role line
+      type: string
+    - name: jobTitle
+      label: Job title (for Google)
+      type: string
+    - name: image
+      label: Portrait
+      type: image
+    - name: imageAlt
+      label: Portrait description
+      type: string
+    - name: text
+      label: Biography paragraphs
+      type: text
+      list: true
+    - name: roles
+      label: Role tags
+      type: string
+      list: true
+  - name: team
+    label: Team (leave empty to hide)
+    type: object
+    list: true
+    fields:
+    - name: name
+      label: Name
+      type: string
+    - name: role
+      label: Role
+      type: string
+  - name: faqs
+    label: Questions & answers (FAQ)
+    description: Shown on the page and read by Google and AI assistants. Write real questions customers ask, answered in 1–3 plain sentences.
+    type: object
+    list: true
+    fields:
+    - name: q
+      label: Question
+      type: string
+      required: true
+    - name: a
+      label: Answer
+      type: text
+      required: true
+  - name: principles
+    label: How we work
+    type: object
+    list: true
+    fields:
+    - name: title
+      label: Title
+      type: string
+    - name: text
+      label: Text
+      type: text
+- name: page-shows
+  label: 'Page: Live Shows (list)'
+  type: file
+  path: content/pages/shows.json
+  format: json
+  fields:
+  - name: seoTitle
+    label: Google title
+    type: string
+    description: Shown in Google results and the browser tab. Keep under about 40 characters — " | Devansh Creative Arts" is added automatically.
+  - name: seoDescription
+    label: Google description
+    type: text
+    description: The grey summary under the title in Google. Aim for 120–155 characters.
+  - name: eyebrow
+    label: Small heading
+    type: string
+  - name: headline
+    label: Headline
+    type: string
+  - name: text
+    label: Intro text
+    type: text
+  - name: faqs
+    label: Questions & answers (FAQ)
+    description: Shown on the page and read by Google and AI assistants. Write real questions customers ask, answered in 1–3 plain sentences.
+    type: object
+    list: true
+    fields:
+    - name: q
+      label: Question
+      type: string
+      required: true
+    - name: a
+      label: Answer
+      type: text
+      required: true
+  - name: booking
+    label: How booking works
+    type: object
+    fields:
+    - name: heading
+      label: Heading
+      type: string
+    - name: steps
+      label: Steps
+      type: object
+      list: true
+      fields:
+      - name: title
+        label: Title
+        type: string
+      - name: text
+        label: Text
+        type: text
+- name: page-work
+  label: 'Page: Our Work'
+  type: file
+  path: content/pages/work.json
+  format: json
+  fields:
+  - name: seoTitle
+    label: Google title
+    type: string
+    description: Shown in Google results and the browser tab. Keep under about 40 characters — " | Devansh Creative Arts" is added automatically.
+  - name: seoDescription
+    label: Google description
+    type: text
+    description: The grey summary under the title in Google. Aim for 120–155 characters.
+  - name: eyebrow
+    label: Small heading
+    type: string
+  - name: headline
+    label: Headline
+    type: string
+  - name: text
+    label: Intro text
+    type: text
+  - name: placeholderNote
+    label: Note under placeholder tiles
+    type: string
+- name: page-blog
+  label: 'Page: Stories (list)'
+  type: file
+  path: content/pages/blog.json
+  format: json
+  fields:
+  - name: navLabel
+    label: Menu label
+    type: string
+  - name: seoTitle
+    label: Google title
+    type: string
+    description: Shown in Google results and the browser tab. Keep under about 40 characters — " | Devansh Creative Arts" is added automatically.
+  - name: seoDescription
+    label: Google description
+    type: text
+    description: The grey summary under the title in Google. Aim for 120–155 characters.
+  - name: eyebrow
+    label: Small heading
+    type: string
+  - name: headline
+    label: Headline
+    type: string
+  - name: text
+    label: Intro text
+    type: text
+- name: page-contact
+  label: 'Page: Contact'
+  type: file
+  path: content/pages/contact.json
+  format: json
+  fields:
+  - name: seoTitle
+    label: Google title
+    type: string
+    description: Shown in Google results and the browser tab. Keep under about 40 characters — " | Devansh Creative Arts" is added automatically.
+  - name: seoDescription
+    label: Google description
+    type: text
+    description: The grey summary under the title in Google. Aim for 120–155 characters.
+  - name: eyebrow
+    label: Small heading
+    type: string
+  - name: headline
+    label: Headline
+    type: string
+  - name: text
+    label: Intro text
+    type: text
+  - name: showForm
+    label: Book-a-show form
+    type: object
+    fields:
+    - name: tab
+      label: Tab title
+      type: string
+    - name: tabNote
+      label: Tab small line
+      type: string
+    - name: heading
+      label: Heading
+      type: string
+    - name: text
+      label: Text
+      type: text
+    - name: submit
+      label: Button text
+      type: string
+    - name: success
+      label: Thank-you message
+      type: text
+  - name: projectForm
+    label: Start-a-project form
+    type: object
+    fields:
+    - name: tab
+      label: Tab title
+      type: string
+    - name: tabNote
+      label: Tab small line
+      type: string
+    - name: heading
+      label: Heading
+      type: string
+    - name: text
+      label: Text
+      type: text
+    - name: submit
+      label: Button text
+      type: string
+    - name: success
+      label: Thank-you message
+      type: text
+  - name: direct
+    label: '''Prefer to talk?'' box'
+    type: object
+    fields:
+    - name: heading
+      label: Heading
+      type: string
+    - name: text
+      label: Text
+      type: string
+  - name: timelines
+    label: Timeline choices
+    type: string
+    list: true
+- name: page-privacy
+  label: 'Page: Privacy policy'
+  type: file
+  path: content/pages/privacy.json
+  format: json
+  fields:
+  - name: seoTitle
+    label: Google title
+    type: string
+    description: Shown in Google results and the browser tab. Keep under about 40 characters — " | Devansh Creative Arts" is added automatically.
+  - name: seoDescription
+    label: Google description
+    type: text
+    description: The grey summary under the title in Google. Aim for 120–155 characters.
+  - name: headline
+    label: Headline
+    type: string
+  - name: updated
+    label: Last updated line
+    type: string
+  - name: sections
+    label: Sections
+    type: object
+    list: true
+    fields:
+    - name: heading
+      label: Heading
+      type: string
+    - name: text
+      label: Paragraphs
+      type: text
+      list: true
+- name: page-not-found
+  label: 'Page: 404 (not found)'
+  type: file
+  path: content/pages/not-found.json
+  format: json
+  fields:
+  - name: seoTitle
+    label: Google title
+    type: string
+    description: Shown in Google results and the browser tab. Keep under about 40 characters — " | Devansh Creative Arts" is added automatically.
+  - name: seoDescription
+    label: Google description
+    type: text
+    description: The grey summary under the title in Google. Aim for 120–155 characters.
+  - name: headline
+    label: Headline
+    type: string
+  - name: text
+    label: Text
+    type: text
+- name: settings
+  label: Site settings (contact, SEO codes, logo)
+  type: file
+  path: content/settings/site.json
+  format: json
+  fields:
+  - name: contact
+    label: Contact details
+    type: object
+    fields:
+    - name: email
+      label: Email
+      type: string
+    - name: phoneDisplay
+      label: Phone (as shown)
+      type: string
+      description: e.g. +91 78980 18123
+    - name: phoneHref
+      label: Phone (for tap-to-call)
+      type: string
+      description: + and digits only, e.g. +917898018123
+    - name: whatsappNumber
+      label: WhatsApp number
+      type: string
+      description: Digits only, no +, e.g. 917898018123. Empty hides WhatsApp.
+    - name: instagram
+      label: Instagram
+      type: object
+      fields:
+      - name: label
+        label: Handle
+        type: string
+      - name: url
+        label: Link
+        type: string
+  - name: location
+    label: Location (for Google local results)
+    type: object
+    fields:
+    - name: street
+      label: Street address
+      type: string
+    - name: city
+      label: City
+      type: string
+    - name: region
+      label: State
+      type: string
+    - name: postalCode
+      label: PIN code
+      type: string
+    - name: country
+      label: Country code
+      type: string
+      default: IN
+  - name: profiles
+    label: Official profile links
+    type: string
+    list: true
+    description: Instagram, YouTube, LinkedIn, Facebook, Google Business Profile…
+  - name: tagline
+    label: Tagline (footer and default description)
+    type: text
+  - name: analytics
+    label: Google Analytics
+    type: object
+    fields:
+    - name: ga4
+      label: GA4 measurement ID
+      type: string
+      description: e.g. G-XXXXXXXXXX. Empty = no tracking.
+  - name: googleVerification
+    label: Google Search Console code
+    type: string
+    description: Only the content="…" value of the HTML-tag method.
+  - name: bingVerification
+    label: Bing Webmaster code
+    type: string
+  - name: reviewMode
+    label: Show yellow review markers
+    type: boolean
+    description: Turn off before launch.
+  - name: showPlaceholders
+    label: Show placeholder portfolio tiles
+    type: boolean
+  - name: nav
+    label: Main menu
+    type: object
+    list: true
+    fields:
+    - name: label
+      label: Text
+      type: string
+    - name: href
+      label: Link
+      type: string
+  - name: name
+    label: Company name
+    type: string
+  - name: shortName
+    label: Short name
+    type: string
+  - name: formerly
+    label: '''Formerly…'' line in footer'
+    type: string
+  - name: siteUrl
+    label: Website address (no trailing slash)
+    type: string
+  - name: oldDomain
+    label: Old domain to redirect
+    type: string
+  - name: logo
+    label: Logo (light
+    for dark backgrounds): null
+    type: image
+  - name: logoDark
+    label: Logo (dark
+    for light backgrounds): null
+    type: image
+  - name: favicon
+    label: Browser-tab icon
+    type: string
+  - name: shareImage
+    label: Social share image (1200×630)
+    type: image
+  - name: forms
+    label: Enquiry forms (advanced)
+    type: object
+    fields:
+    - name: provider
+      label: Provider
+      type: select
+      options:
+        values:
+        - netlify
+        - endpoint
+    - name: endpoint
+      label: Endpoint URL (only for 'endpoint')
+      type: string

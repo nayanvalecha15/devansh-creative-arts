@@ -1,0 +1,69 @@
+{
+  "name": "Devansh Creative Arts",
+  "shortName": "Devansh",
+  "formerly": "Formerly Devansh Entertainment",
+  "siteUrl": "https://devanshcreativearts.com",
+  "reviewMode": true,
+  "showPlaceholders": true,
+  "logo": "/assets/img/brand/logo-light-520.png",
+  "logoDark": "/assets/img/brand/logo-dark-520.png",
+  "favicon": "/assets/img/brand/favicon.ico",
+  "shareImage": "/assets/img/brand/share.jpg",
+  "tagline": "The spark behind every creation. Live experiences, AI films, production and events — rooted in heritage, built for contemporary creative expression.",
+  "contact": {
+    "email": "devanshentertainment.business@gmail.com",
+    "phoneDisplay": "+91 78980 18123",
+    "phoneHref": "+917898018123",
+    "whatsappNumber": "917898018123",
+    "instagram": {
+      "label": "@mohitshewani",
+      "url": "https://www.instagram.com/mohitshewani"
+    }
+  },
+  "location": {
+    "street": "",
+    "city": "",
+    "region": "",
+    "postalCode": "",
+    "country": "IN"
+  },
+  "profiles": [
+    "https://www.instagram.com/mohitshewani"
+  ],
+  "analytics": {
+    "ga4": ""
+  },
+  "googleVerification": "",
+  "bingVerification": "",
+  "oldDomain": "devanshentertainment.com",
+  "forms": {
+    "provider": "netlify",
+    "endpoint": ""
+  },
+  "nav": [
+    {
+      "label": "Shows",
+      "href": "/shows/"
+    },
+    {
+      "label": "AI Film Making",
+      "href": "/ai-film-making/"
+    },
+    {
+      "label": "Production",
+      "href": "/production/"
+    },
+    {
+      "label": "Event Management",
+      "href": "/event-management/"
+    },
+    {
+      "label": "Work",
+      "href": "/work/"
+    },
+    {
+      "label": "About",
+      "href": "/about/"
+    }
+  ]
+}
