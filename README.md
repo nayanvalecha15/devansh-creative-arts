@@ -118,7 +118,7 @@ In local preview the forms validate and show their confirmation message, but the
 - `_redirects`, which sends old pages and the old domain to the new pages
 - `_headers`
 
-Add the city in `location`, plus the analytics and verification codes, in `content/site.js`.
+Add the city in `location`, plus the analytics and verification codes, in Site settings (`content/settings/site.json`).
 
 ## 5. Moving from devanshentertainment.com (when you are ready)
 

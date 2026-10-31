@@ -58,11 +58,11 @@ Changes take from a few minutes to a few hours. Netlify then issues the HTTPS ce
 ### Step 4 — Forms and email ☐
 - **Form alerts.** Netlify → *Forms* → turn on email notifications for `show-enquiry` and `project-enquiry`.
 - **New mailbox.** Create one on the new domain, e.g. `hello@devanshcreativearts.com` (Google Workspace, Zoho Mail or the registrar's email).
-- **Update the site.** Put the new address in `content/site.js`, rebuild and redeploy.
+- **Update the site.** Put the new address in Site settings (dashboard), rebuild and redeploy.
 
 ### Step 5 — Final switches before launch ☐
-- Fill in the placeholders listed in `README.md` section 3. The most important is **`location.city`** in `content/site.js`: local search needs it.
-- Set `reviewMode: false` in `content/site.js`, then rebuild and redeploy.
+- Fill in the placeholders listed in `README.md` section 3. The most important is **`location.city`** in Site settings (dashboard): local search needs it.
+- In Site settings (dashboard), untick "Show yellow review markers" and save; the site republishes itself.
 
 ---
 
@@ -94,9 +94,9 @@ Changes take from a few minutes to a few hours. Netlify then issues the HTTPS ce
    - Name: *Devansh Creative Arts*. Primary category: *Entertainment agency*. Add *Event management company* and *Video production service*.
    - Same address and phone as on the website, and the website link.
    - At least 15 photos: shows, crowd, team, logo. Plus a post for each show.
-   - Add the profile link to `profiles` in `content/site.js`.
+   - Add the profile link to `profiles` in Site settings (dashboard).
 3. **Bing Webmaster Tools** (bing.com/webmasters). Use *Import from Google Search Console*. Bing results power ChatGPT search and Copilot.
-4. **Google Analytics 4.** Create a property and paste the ID (`G-…`) into `analytics.ga4` in `content/site.js`. In GA4, mark "form submission" as a key event.
+4. **Google Analytics 4.** Create a property and paste the ID (`G-…`) into `analytics.ga4` in Site settings (dashboard). In GA4, mark "form submission" as a key event.
 
 ### Reputation and links ☐
 Google ranks a small business mainly by how many trusted places mention and link to it.
@@ -130,7 +130,7 @@ AI assistants such as ChatGPT, Gemini, AI Overviews, Perplexity and Copilot reco
 ### Your part ☐
 1. **One description, everywhere.** Use this line in every bio (Instagram, YouTube, LinkedIn, Google Business Profile, directories):
    > Devansh Creative Arts (formerly Devansh Entertainment) — live devotional & cultural shows, AI films, production and event management. Founded 2020 by Mohit Shewani. 1,000+ shows.
-2. **LinkedIn company page and a YouTube channel**, both named Devansh Creative Arts and linking to the website. Add both links to `profiles` in `content/site.js`.
+2. **LinkedIn company page and a YouTube channel**, both named Devansh Creative Arts and linking to the website. Add both links to `profiles` in Site settings (dashboard).
 3. **Wikidata entry** for the company (and for Mohit Shewani), once there are two or three independent press mentions to cite. AI systems lean heavily on it.
 4. **Be talked about in real places:** news coverage, event listings, partner websites, community forums. AI search mostly cites third-party pages, not only your own.
 5. **Check every month.** Ask ChatGPT, Gemini and Perplexity these questions and note whether Devansh appears:
