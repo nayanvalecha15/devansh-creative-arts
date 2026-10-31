@@ -48,6 +48,13 @@ const SRC = path.join(ROOT, "src");
 const DIST = path.join(ROOT, "dist");
 const YEAR = new Date().getFullYear();
 
+/* Version stamp for the stylesheet and script, so browsers fetch the new
+ * file after every change instead of showing a cached old one. */
+import crypto from "node:crypto";
+const stamp = (rel) => crypto.createHash("md5").update(fs.readFileSync(path.join(ROOT, "src", rel))).digest("hex").slice(0, 8);
+const CSS_URL = `/assets/css/style.css?v=${stamp("assets/css/style.css")}`;
+const JS_URL = `/assets/js/main.js?v=${stamp("assets/js/main.js")}`;
+
 /* ------------------------------------------------------------------ helpers */
 
 const esc = (s = "") =>
@@ -235,7 +242,7 @@ function layout({ url, title, description, theme = "dark", accent = "", image, b
   const share = site.siteUrl + (assetExists(image) ? image : site.shareImage);
   const { email, phoneDisplay, phoneHref, whatsappNumber, instagram } = site.contact;
   const navLinks = [...site.nav, ...(posts.length ? [{ label: pages.blog.navLabel || "Stories", href: "/blog/" }] : [])]
-    .map((n) => `<li><a href="${n.href}"${url.startsWith(n.href) ? ' aria-current="page"' : ""}>${esc(n.label)}</a></li>`)
+    .map((n) => `<li><a href="${n.href}"${(n.href === "/" ? url === "/" : url.startsWith(n.href)) ? ' aria-current="page"' : ""}>${esc(n.label)}</a></li>`)
     .join("");
 
   return `<!doctype html>
@@ -263,7 +270,7 @@ ${noindex ? '<meta name="robots" content="noindex">\n' : '<meta name="robots" co
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="/assets/css/style.css">
+<link rel="stylesheet" href="${CSS_URL}">
 <script>document.documentElement.classList.add("js")</script>
 ${site.analytics?.ga4 ? `<script async src="https://www.googletagmanager.com/gtag/js?id=${esc(site.analytics.ga4)}"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","${esc(site.analytics.ga4)}");</script>` : ""}
@@ -327,7 +334,7 @@ ${body}
   <div class="lightbox-stage" id="lightboxStage"></div>
 </dialog>
 
-<script src="/assets/js/main.js" defer></script>
+<script src="${JS_URL}" defer></script>
 </body>
 </html>
 `;
@@ -919,6 +926,8 @@ function photoWall(block, id, cls, tall = false) {
 
 function aboutPage() {
   const p = pages.about;
+  /* Team cards still saying "to be added" stay off the page until real names are in. */
+  const team = arr(p.team).filter((t) => t.name && !/to be added/i.test(t.name));
   const f = p.founder;
   const body = `
 <section class="page-hero on-dark">
@@ -977,11 +986,11 @@ ${photoWall(p.press, "press", "on-light", true)}
 ${photoWall(p.recognition, "recognition", "on-dark")}
 
 ${
-  p.team.length
+  team.length
     ? `<section class="section section--tight on-dark team-section">
   <div class="wrap">
     <div class="section-head reveal"><div><p class="eyebrow">Team</p><h2>Who leads each area</h2></div>${reviewFlag("Team names to be added")}</div>
-    <ul class="team reveal">${p.team.map((t) => `<li><span class="team-avatar" aria-hidden="true"></span><strong>${esc(t.name)}</strong><span>${esc(t.role)}</span></li>`).join("")}</ul>
+    <ul class="team reveal">${team.map((t) => `<li><span class="team-avatar" aria-hidden="true"></span><strong>${esc(t.name)}</strong><span>${esc(t.role)}</span></li>`).join("")}</ul>
   </div>
 </section>`
     : ""

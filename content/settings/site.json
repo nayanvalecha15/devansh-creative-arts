@@ -42,6 +42,10 @@
   },
   "nav": [
     {
+      "label": "Home",
+      "href": "/"
+    },
+    {
       "label": "Shows",
       "href": "/shows/"
     },
