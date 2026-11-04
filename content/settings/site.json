@@ -3,7 +3,7 @@
   "shortName": "Devansh",
   "formerly": "Formerly Devansh Entertainment",
   "siteUrl": "https://devanshcreativearts.com",
-  "reviewMode": true,
+  "reviewMode": false,
   "showPlaceholders": true,
   "logo": "/assets/img/brand/logo-light-520.png",
   "logoDark": "/assets/img/brand/logo-dark-520.png",
