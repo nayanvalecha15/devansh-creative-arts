@@ -1015,7 +1015,7 @@ ${faqBlock(p.faqs, { heading: "About Devansh: questions", cls: "on-dark" })}`;
     jsonLd: [
       { "@type": "AboutPage", name: p.seoTitle, url: abs("/about/"), about: { "@id": ORG_ID } },
       orgSchema(),
-      { "@type": "Person", "@id": abs("/about/#founder"), name: f.name, jobTitle: f.jobTitle, image: abs(f.image), worksFor: { "@id": ORG_ID }, sameAs: site.contact.instagram?.url ? [site.contact.instagram.url] : undefined, description: f.text[0] },
+      { "@type": "Person", "@id": abs("/about/#founder"), name: f.name, jobTitle: f.jobTitle, image: abs(f.image), worksFor: { "@id": ORG_ID }, sameAs: (f.profiles && f.profiles.length ? f.profiles : site.contact.instagram?.url ? [site.contact.instagram.url] : undefined), description: f.text[0] },
       faqSchema(p.faqs),
     ],
   });

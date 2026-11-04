@@ -807,6 +807,10 @@ content:
       label: Role tags
       type: string
       list: true
+    - name: profiles
+      label: Profile links (website and social pages, for Google)
+      type: string
+      list: true
   - name: press
     label: In the press (newspaper clippings)
     type: object
