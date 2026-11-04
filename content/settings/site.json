@@ -4,7 +4,7 @@
   "formerly": "Formerly Devansh Entertainment",
   "siteUrl": "https://devanshcreativearts.com",
   "reviewMode": false,
-  "showPlaceholders": true,
+  "showPlaceholders": false,
   "logo": "/assets/img/brand/logo-light-520.png",
   "logoDark": "/assets/img/brand/logo-dark-520.png",
   "favicon": "/assets/img/brand/favicon.ico",

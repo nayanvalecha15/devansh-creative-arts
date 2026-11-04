@@ -30,9 +30,26 @@
     "Schools, colleges and universities",
     "Corporate national-day events"
   ],
-  "poster": "",
-  "posterAlt": "",
-  "gallery": [],
+  "poster": "/assets/img/shows/nation-first/mohit-title-stage.jpg",
+  "posterAlt": "Mohit Shewani narrating Rashtra Sarvopari, with the show title on the LED wall behind him",
+  "gallery": [
+    {
+      "src": "/assets/img/shows/nation-first/greeting-ensemble.jpg",
+      "alt": "Mohit Shewani greets the audience with folded hands as the live ensemble sings"
+    },
+    {
+      "src": "/assets/img/shows/nation-first/stage-haze.jpg",
+      "alt": "Mohit Shewani on a hazy stage with musicians and India landscape visuals behind him"
+    },
+    {
+      "src": "/assets/img/shows/nation-first/mohit-smiling.jpg",
+      "alt": "Mohit Shewani smiling at the audience during Rashtra Sarvopari"
+    },
+    {
+      "src": "/assets/img/shows/nation-first/mohit-with-mic.jpg",
+      "alt": "Mohit Shewani on stage in a Rashtra Sarvopari jacket, holding a microphone"
+    }
+  ],
   "videos": [],
   "credits": "",
   "performances": [],
@@ -41,5 +58,7 @@
   "altNames": [
     "Rashtra Sarvopari"
   ],
-  "seoDescription": "Nation First (Rashtra Sarvopari): a live patriotic show with music and storytelling for Independence Day, Republic Day and institutional events."
+  "seoDescription": "Nation First (Rashtra Sarvopari): a live patriotic show with music and storytelling for Independence Day, Republic Day and institutional events.",
+  "galleryRatio": "3/2",
+  "posterFocus": "60% 40%"
 }

@@ -770,6 +770,7 @@ ${
 function divisionPage(d) {
   const examples = visibleWork.filter((w) => w.category === d.workFilter);
   const real = examples.filter((w) => !w.placeholder);
+  const hasWork = !!d.showreel || examples.length > 0;
   const others = areaList().filter((a) => a.href !== `/${d.slug}/`);
   const body = `
 <section class="division-hero on-dark">
@@ -780,7 +781,7 @@ function divisionPage(d) {
       <h1>${esc(d.name)}</h1>
       <p class="division-line">${esc(d.line)}</p>
       <p class="lede">${esc(d.intro)}</p>
-      <div class="btn-row">${btn("Start a project", "#enquire", "solid", `data-preselect-service="${d.slug}"`)}${btn("See the work", `/work/?filter=${d.workFilter}`, "ghost")}</div>
+      <div class="btn-row">${btn("Start a project", "#enquire", "solid", `data-preselect-service="${d.slug}"`)}${hasWork ? btn("See the work", `/work/?filter=${d.workFilter}`, "ghost") : ""}</div>
     </div>
     <div class="division-hero-media">${media({ src: d.image, alt: d.imageAlt, ratio: "4/5", label: d.name, eager: true, sizes: "(min-width: 900px) 40vw, 100vw" })}</div>
   </div>
@@ -802,7 +803,7 @@ function divisionPage(d) {
   </div>
 </section>
 
-<section class="section on-dark" id="work">
+${hasWork ? `<section class="section on-dark" id="work">
   <div class="wrap">
     <div class="section-head reveal">
       <div><p class="eyebrow">Work</p><h2>${real.length ? "Selected work" : "Work in progress"}</h2>${real.length ? "" : `<p>We are preparing projects to show here.</p>`}</div>
@@ -811,11 +812,11 @@ function divisionPage(d) {
     ${
       d.showreel
         ? `<div class="showreel reveal">${videoFacade({ ratio: "16/9", ...d.showreel }, { lightbox: true })}</div>`
-        : `<div class="showreel showreel--empty reveal"><div class="media media--empty" style="--ratio:21/9"><div class="media-card"><span class="media-card-title">${esc(d.name)} showreel</span><span class="media-card-note">Showreel to be added</span></div></div>${reviewFlag("Add a showreel")}</div>`
+        : ""
     }
     <div class="work-row work-row--dark reveal">${examples.slice(0, 6).map((w) => workCard({ ...w, shape: "" })).join("")}</div>
   </div>
-</section>
+</section>` : ""}
 
 <section class="section on-ink">
   <div class="wrap">
@@ -891,7 +892,7 @@ function workPage() {
   <div class="wrap">
     <div class="filters" role="group" aria-label="Filter work by type">
       <button type="button" class="filter" data-filter="all" aria-pressed="true">All</button>
-      ${categories.map((c) => `<button type="button" class="filter" data-filter="${c.id}" aria-pressed="false">${esc(c.label)}</button>`).join("")}
+      ${categories.filter((c) => visibleWork.some((w) => w.category === c.id)).map((c) => `<button type="button" class="filter" data-filter="${c.id}" aria-pressed="false">${esc(c.label)}</button>`).join("")}
     </div>
     <p class="visually-hidden" id="filterStatus" role="status" aria-live="polite"></p>
     <div class="work-grid" id="workGrid">${visibleWork.map((w) => workCard(w)).join("")}</div>
