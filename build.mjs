@@ -67,6 +67,7 @@ const warnings = [];
 const warn = (msg) => warnings.push(msg);
 
 const icons = {
+  pin: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-6.2-6.5-11a6.5 6.5 0 0 1 13 0c0 4.8-6.5 11-6.5 11z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><circle cx="12" cy="10" r="2.3" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>`,
   play: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg>`,
   arrow: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
   mail: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 6.5h17v11h-17zM4 7l8 6.5L20 7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>`,
@@ -90,6 +91,9 @@ const brandMark = (footer = false) => logoImg(site.logo, footer ? "brand-img bra
 
 const abs = (p) => site.siteUrl + p;
 const ORG_ID = abs("/#organization");
+const AREA_SERVED = [{ "@type": "Country", name: "India" }, { "@type": "Place", name: "Worldwide" }];
+const addressLine = () => { const l = site.location || {}; return [l.street, l.city, [l.region, l.postalCode].filter(Boolean).join(" ")].filter(Boolean).join(", "); };
+const mapUrl = () => "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(site.name + ", " + addressLine());
 const sameAs = () => (site.profiles || []).filter(Boolean);
 
 function postalAddress() {
@@ -115,7 +119,8 @@ function orgSchema() {
     email: site.contact.email,
     telephone: site.contact.phoneHref,
     address: postalAddress(),
-    areaServed: { "@type": "Country", name: "India" },
+    hasMap: site.location?.city ? mapUrl() : undefined,
+    areaServed: AREA_SERVED,
     sameAs: sameAs().length ? sameAs() : undefined,
     knowsAbout: ["Live devotional shows", "Cultural stage productions", "AI film making", "Film and video production", "Event management", ...shows.map((s) => s.name)],
     makesOffer: divisions.map((d) => ({ "@type": "Offer", itemOffered: { "@type": "Service", name: d.name, url: abs(`/${d.slug}/`) } })),
@@ -320,6 +325,7 @@ ${body}
         <li><a href="tel:${esc(phoneHref)}">${esc(phoneDisplay)}</a></li>
         ${whatsappNumber ? `<li><a href="https://wa.me/${esc(whatsappNumber)}" target="_blank" rel="noopener">WhatsApp</a></li>` : ""}
         ${instagram?.url ? `<li><a href="${esc(instagram.url)}" target="_blank" rel="noopener">Instagram ${esc(instagram.label)}</a></li>` : ""}
+        ${site.location?.city ? `<li><a href="${esc(mapUrl())}" target="_blank" rel="noopener">${esc(site.location.city)}, ${esc(site.location.region || "India")}</a></li>` : ""}${site.serviceArea ? `<li class="footer-area">${esc(site.serviceArea)}</li>` : ""}
       </ul>
       <ul class="footer-pages">
         <li><a href="/about/">About</a></li>${posts.length ? `<li><a href="/blog/">${esc(pages.blog.navLabel || "Stories")}</a></li>` : ""}<li><a href="/contact/">Contact</a></li><li><a href="/privacy-policy/">Privacy</a></li>
@@ -425,6 +431,7 @@ function directContact() {
     <li><a href="mailto:${esc(email)}">${icons.mail}<span><small>Email</small>${esc(email)}</span></a></li>
     <li><a href="tel:${esc(phoneHref)}">${icons.phone}<span><small>Phone</small>${esc(phoneDisplay)}</span></a></li>
     ${whatsappNumber ? `<li><a href="https://wa.me/${esc(whatsappNumber)}" target="_blank" rel="noopener">${icons.chat}<span><small>WhatsApp</small>Message us</span></a></li>` : ""}
+    ${site.location?.city ? `<li><a href="${esc(mapUrl())}" target="_blank" rel="noopener">${icons.pin}<span><small>Office</small>${esc(addressLine())}${site.serviceArea ? `<em class="service-area">${esc(site.serviceArea)}</em>` : ""}</span></a></li>` : ""}
   </ul>`;
 }
 
@@ -864,7 +871,7 @@ ${faqBlock(d.faqs, { heading: `${d.name}: questions` })}
         description: d.intro,
         url: abs(`/${d.slug}/`),
         image: abs(d.image),
-        areaServed: { "@type": "Country", name: "India" },
+        areaServed: AREA_SERVED,
         audience: { "@type": "Audience", audienceType: d.suitedTo.join(", ") },
         provider: { "@type": "Organization", "@id": ORG_ID, name: site.name, url: site.siteUrl + "/" },
         hasOfferCatalog: { "@type": "OfferCatalog", name: `${d.name} services`, itemListElement: d.offerings.map((o) => ({ "@type": "Offer", itemOffered: { "@type": "Service", name: o.title, description: o.text } })) },
@@ -1218,7 +1225,7 @@ const allFaqs = [...pages.about.faqs, ...pages.shows.faqs, ...divisions.flatMap(
 const loc = site.location?.city ? `${site.location.city}${site.location.region ? ", " + site.location.region : ""}, India` : "India";
 write("llms.txt", `# ${site.name}
 
-> ${site.name} (formerly Devansh Entertainment) is a creative company in ${loc}, founded in 2020 by Mohit Shewani. It creates live devotional, cultural and patriotic stage shows (more than 1,000 performed), AI films, film/video/stage production, and manages events. Tagline: "We create experiences."
+> ${site.name} (formerly Devansh Entertainment) is a creative company based in ${loc}, serving clients across India and internationally, founded in 2020 by Mohit Shewani. It creates live devotional, cultural and patriotic stage shows (more than 1,000 performed), AI films, film/video/stage production, and manages events. Tagline: "We create experiences."
 
 Website: ${site.siteUrl}/
 Contact: ${site.contact.email} · ${site.contact.phoneDisplay}${site.contact.whatsappNumber ? " (also WhatsApp)" : ""}

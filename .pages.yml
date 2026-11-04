@@ -1198,6 +1198,9 @@ content:
       label: Country code
       type: string
       default: IN
+  - name: serviceArea
+    label: Service area line (shown under the address)
+    type: string
   - name: profiles
     label: Official profile links
     type: string

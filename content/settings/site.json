@@ -21,10 +21,10 @@
     }
   },
   "location": {
-    "street": "",
-    "city": "",
-    "region": "",
-    "postalCode": "",
+    "street": "3rd Floor, Plot No. A-93, Landmark Heights, Indra Vihar Colony, Tilak Society, Airport Road",
+    "city": "Bhopal",
+    "region": "Madhya Pradesh",
+    "postalCode": "462030",
     "country": "IN"
   },
   "profiles": [
@@ -69,5 +69,6 @@
       "label": "About",
       "href": "/about/"
     }
-  ]
+  ],
+  "serviceArea": "Serving clients across India and internationally"
 }
