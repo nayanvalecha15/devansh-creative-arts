@@ -188,7 +188,7 @@ function videoFacade(v, { lightbox = false, cls = "" } = {}) {
 
 const btn = (label, href, kind = "solid", extra = "") =>
   `<a class="btn btn--${kind}" href="${href}" ${extra}>${esc(label)}</a>`;
-const arrowLink = (label, href) => `<a class="arrow-link" href="${href}">${esc(label)}${icons.arrow}</a>`;
+const arrowLink = (label, href, extra = "") => `<a class="arrow-link" href="${href}"${extra ? " " + extra : ""}>${esc(label)}${icons.arrow}</a>`;
 const paras = (arr) => arr.map((p) => `<p>${esc(p)}</p>`).join("\n");
 const showBySlug = (slug) => shows.find((s) => s.slug === slug);
 const catLabel = (id) => categories.find((c) => c.id === id)?.label || id;
@@ -635,6 +635,7 @@ ${shows
         <p>${esc(s.summary)}</p>
         ${s.facts.length ? `<dl class="fact-row">${s.facts.map((f) => `<div><dt>${esc(f.label)}</dt><dd>${esc(f.value)}</dd></div>`).join("")}</dl>` : ""}
         <div class="btn-row">${btn("Book This Show", `/contact/?show=${s.slug}#book-a-show`, "solid")}${btn("View show details", `/shows/${s.slug}/`, "ghost")}</div>
+        ${s.website ? `<p class="show-site-link">${arrowLink(`Official ${s.name} website`, s.website, `target="_blank" rel="noopener"`)}</p>` : ""}
       </div>
     </div>
   </article>`
@@ -676,6 +677,7 @@ function showPage(s) {
       <p class="show-tagline">${esc(s.tagline)}</p>
       <p class="lede">${esc(s.summary)}</p>
       <div class="btn-row">${btn("Book This Show", "#book", "solid")}${s.videos.length ? btn("Watch", "#watch", "ghost") : s.gallery.length ? btn("See photos", "#gallery", "ghost") : ""}</div>
+      ${s.website ? `<p class="show-site-link">${arrowLink(`Visit the official ${s.name} website`, s.website, `target="_blank" rel="noopener"`)}</p>` : ""}
       ${s.credits ? `<p class="credits">${esc(s.credits)}</p>` : ""}
     </div>
     <div class="show-hero-poster">${media({ src: s.poster, alt: s.posterAlt, ratio: "4/5", label: s.name, note: "Show photograph to be added", eager: true, sizes: "(min-width: 900px) 40vw, 100vw", focus: s.posterFocus })}</div>
@@ -698,6 +700,16 @@ ${s.facts.length ? `<section class="facts on-dark" style="--accent:${s.accent}">
       : ""
   }
 </section>
+
+${
+  s.website
+    ? `<section class="section section--tight on-light show-site" style="--accent:${s.accent}"><div class="wrap show-site-grid reveal">
+    <div><p class="eyebrow">Official website</p><h2>${esc(s.websiteHeading || `See the full ${s.name} experience`)}</h2>
+    <p>${esc(s.websiteText || `${s.name} has its own website with the complete show experience, more videos, the presenter and the full technical requirements for venues.`)}</p></div>
+    <div class="btn-row">${btn(`Visit ${s.name} website`, s.website, "ink", `target="_blank" rel="noopener"`)}</div>
+  </div></section>`
+    : ""
+}
 
 ${
   s.gallery.length
@@ -766,6 +778,7 @@ ${
       genre: s.tagline,
       description: s.summary,
       url: abs(`/shows/${s.slug}/`),
+      sameAs: s.website ? [s.website] : undefined,
       image: assetExists(s.poster) ? abs(s.poster) : undefined,
       producer: { "@type": "Organization", "@id": ORG_ID, name: site.name, url: site.siteUrl + "/" },
     },

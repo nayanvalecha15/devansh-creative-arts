@@ -267,6 +267,16 @@ content:
   - name: riderPdf
     label: Technical rider PDF path
     type: string
+  - name: website
+    label: Show's own website (optional)
+    type: string
+    description: Full address, e.g. https://bhajan-clubbing.netlify.app/ — adds a "Visit the website" link and section to the show page. Leave empty if the show has no separate site.
+  - name: websiteHeading
+    label: Website section heading (optional)
+    type: string
+  - name: websiteText
+    label: Website section text (optional)
+    type: text
   - name: accent
     label: Accent colour
     type: string
