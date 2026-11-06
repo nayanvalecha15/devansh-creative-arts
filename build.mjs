@@ -1282,7 +1282,7 @@ write("_headers", `/*
  * The old-domain rules only take effect once that domain is added to this
  * Netlify site as a domain alias. */
 const oldPaths = [
-  ["/about", "/about/"], ["/our-shows", "/shows/"], ["/founder", "/about/#founder"], ["/blog", "/"],
+  ["/about", "/about/"], ["/our-shows", "/shows/"], ["/founder", "/about/#founder"], ["/blog", posts.length ? "/blog/" : "/"],
   ["/media-mentions", "/about/"], ["/contact", "/contact/"], ["/privacy-policy", "/privacy-policy/"], ["/page", "/"],
   ["/creative-services/*", "/production/"],
 ];
@@ -1292,7 +1292,7 @@ write("_redirects", [
   "/admin  https://app.pagescms.org  302",
   "",
   "# Old page addresses on this domain",
-  ...oldPaths.filter(([from]) => !["/about", "/contact", "/privacy-policy"].includes(from)).map(([from, to]) => `${from}  ${to}  301`),
+  ...oldPaths.filter(([from]) => !["/about", "/contact", "/privacy-policy", ...(posts.length ? ["/blog"] : [])].includes(from)).map(([from, to]) => `${from}  ${to}  301`),
   "",
   "# Old domain → new domain (page by page, then everything else)",
   ...oldHosts.flatMap((h) => [...oldPaths.map(([from, to]) => `${h}${from}  ${site.siteUrl}${to}  301!`), `${h}/*  ${site.siteUrl}/:splat  301!`]),
