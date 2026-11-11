@@ -140,6 +140,11 @@
     "text": "Our shows have been covered by national and regional newspapers. Tap a clipping to read it.",
     "items": [
       {
+        "image": "/assets/img/press/city-bhaskar-krishnayan-sanskar-tv.jpg",
+        "alt": "City Bhaskar (Dainik Bhaskar Bhopal) report on Krishnayan reaching 8 crore viewers on Sanskar TV, 11 November 2026",
+        "caption": "City Bhaskar, Dainik Bhaskar"
+      },
+      {
         "image": "/assets/img/press/times-of-india.jpg",
         "alt": "The Times of India feature on redefining stage performances with innovation and storytelling",
         "caption": "The Times of India"

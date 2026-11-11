@@ -1173,7 +1173,7 @@ ${related.length ? `<section class="section section--tight on-dark"><div class="
         datePublished: post.date,
         dateModified: post.updated || post.date,
         image: assetExists(post.image) ? abs(post.image) : abs(site.shareImage),
-        author: { "@type": "Person", name: author, ...(author === pages.about.founder.name ? { "@id": abs("/about/#founder") } : {}) },
+        author: author === site.name ? { "@type": "Organization", "@id": ORG_ID, name: site.name } : { "@type": "Person", name: author, ...(author === pages.about.founder.name ? { "@id": abs("/about/#founder") } : {}) },
         publisher: { "@id": ORG_ID },
         mainEntityOfPage: abs(`/blog/${post.slug}/`),
         articleSection: post.category || undefined,
