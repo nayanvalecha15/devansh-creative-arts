@@ -75,7 +75,7 @@ Search the `content` folder for **REVIEW**. While `reviewMode: true` is set, yel
 
 **Brand**
 1. **Logo files.** The logo, icons and colours come from the brand deck (`DEVANSH BAND DECK.pdf`). The deck only contains PNG images of the logo; the largest is about 1,300 px wide. The deck itself says a clean vector master is still to come ("Vector rebuild from approved original artwork"). When the agency delivers SVG/PDF masters, replace the files in `src/assets/img/brand/` and keep the same file names.
-2. **Email on the new domain.** The contact email is still `devanshentertainment.business@gmail.com`. Once a mailbox exists (for example hello@devanshcreativearts.com), update it in Site settings (`content/settings/site.json`).
+2. **Email on the new domain.** The contact email is `businessdevanshcreativearts@gmail.com`. Once a mailbox exists (for example hello@devanshcreativearts.com), update it in Site settings (`content/settings/site.json`).
 3. **Phone, WhatsApp and Instagram.** These were copied from the current website. Confirm each one. Is there a new Instagram handle for the company?
 
 **New service areas** (`content/services/*.json`)
