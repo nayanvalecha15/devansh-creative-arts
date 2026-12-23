@@ -690,6 +690,7 @@ ${s.facts.length ? `<section class="facts on-dark" style="--accent:${s.accent}">
   <div class="wrap about-show">
     <div class="reveal">
       <p class="eyebrow">The show</p>
+      ${s.aboutHeading ? `<h2>${esc(s.aboutHeading)}</h2>` : ""}
       <div class="prose prose--large">${paras(s.description)}</div>
     </div>
     ${s.suitedTo.length ? `<aside class="suited reveal"><h2>Suited to</h2><ul>${s.suitedTo.map((x) => `<li>${icons.check}${esc(x)}</li>`).join("")}</ul></aside>` : ""}
@@ -743,6 +744,8 @@ ${
     : ""
 }
 
+${faqBlock(arr(s.faqs), { heading: `${s.name}: questions`, cls: "on-dark" })}
+
 <section class="section on-light book-section" id="book">
   <div class="wrap book-grid">
     <div class="reveal">
@@ -770,8 +773,7 @@ ${
     theme: "shows",
     image: s.poster,
     body,
-    jsonLd: {
-      "@context": "https://schema.org",
+    jsonLd: [{
       "@type": "CreativeWork",
       name: s.name,
       alternateName: s.altNames,
@@ -781,7 +783,7 @@ ${
       sameAs: s.website ? [s.website] : undefined,
       image: assetExists(s.poster) ? abs(s.poster) : undefined,
       producer: { "@type": "Organization", "@id": ORG_ID, name: site.name, url: site.siteUrl + "/" },
-    },
+    }, ...(arr(s.faqs).length ? [faqSchema(arr(s.faqs))] : [])],
   });
 }
 
