@@ -770,8 +770,8 @@ html:not(.js) .contact-section { padding-top: var(--section); }
 
 /* ------------------------------------------- mobile booking bar (phones) */
 .mobile-book { display: none; }
-.btn--whatsapp { background: #1fa855; color: #fff; }
-.btn--whatsapp:hover { background: #1b9149; }
+.btn--whatsapp { background: #12783c; color: #fff; }
+.btn--whatsapp:hover { background: #0e6331; }
 .btn--whatsapp svg { width: 1.2em; height: 1.2em; }
 @media (max-width: 1120px) {
   .mobile-book {
