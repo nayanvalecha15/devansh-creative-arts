@@ -678,6 +678,7 @@ function showPage(s) {
       <p class="lede">${esc(s.summary)}</p>
       <div class="btn-row">${btn("Book This Show", "#book", "solid")}${s.videos.length ? btn("Watch", "#watch", "ghost") : s.gallery.length ? btn("See photos", "#gallery", "ghost") : ""}</div>
       ${s.website ? `<p class="show-site-link">${arrowLink(`Visit the official ${s.name} website`, s.website, `target="_blank" rel="noopener"`)}</p>` : ""}
+      ${s.presenterLink?.href ? `<p class="show-site-link">${arrowLink(s.presenterLink.label || "About the presenter", s.presenterLink.href, `target="_blank" rel="noopener"`)}</p>` : ""}
       ${s.credits ? `<p class="credits">${esc(s.credits)}</p>` : ""}
     </div>
     <div class="show-hero-poster">${media({ src: s.poster, alt: s.posterAlt, ratio: "4/5", label: s.name, note: "Show photograph to be added", eager: true, sizes: "(min-width: 900px) 40vw, 100vw", focus: s.posterFocus })}</div>

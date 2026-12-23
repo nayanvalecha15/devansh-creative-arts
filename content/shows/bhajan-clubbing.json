@@ -122,5 +122,9 @@
       "q": "How do I book a bhajan clubbing or bhajan jamming show for my event?",
       "a": "Send your date, city and venue through the booking form on this page, or call or WhatsApp +91 78980 18123. We reply with availability and the technical requirements."
     }
-  ]
+  ],
+  "presenterLink": {
+    "label": "Meet Mohit Shewani, who leads Bhajan Clubbing",
+    "href": "https://mohitshewani.com/bhajan-clubbing"
+  }
 }
