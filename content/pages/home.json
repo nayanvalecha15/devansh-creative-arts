@@ -51,7 +51,13 @@
       "krishnayan",
       "bhajan-clubbing"
     ],
-    "link": "See all five shows"
+    "link": "See all five shows",
+    "showreel": {
+      "type": "youtube",
+      "id": "m-QYAzVKhKo",
+      "title": "Watch the showreel",
+      "poster": "/assets/img/shows/krishnayan/ensemble-fireworks.jpg"
+    }
   },
   "filmsSection": {
     "eyebrow": "AI Film Making",

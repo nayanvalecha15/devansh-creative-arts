@@ -115,7 +115,7 @@ function orgSchema() {
     description: site.tagline,
     slogan: "We create experiences.",
     foundingDate: "2020",
-    founder: { "@type": "Person", "@id": abs("/about/#founder"), name: f.name, jobTitle: f.jobTitle },
+    founder: { "@type": "Person", "@id": abs("/about/#founder"), name: f.name, jobTitle: f.jobTitle, url: (f.profiles || []).find((u) => /mohitshewani\.com/.test(u)) || undefined, sameAs: f.profiles && f.profiles.length ? f.profiles : undefined },
     email: site.contact.email,
     telephone: site.contact.phoneHref,
     address: postalAddress(),
@@ -157,6 +157,36 @@ function breadcrumbSchema(url) {
 const reviewFlag = (text = "Review before launch") =>
   site.reviewMode ? `<span class="review-flag" title="Shown only while review markers are on (Site settings)">${esc(text)}</span>` : "";
 
+/** Pixel size of a JPEG, PNG or WebP in /src, read from its header, so every
+ *  <img> can carry width and height (stops the layout jumping as images load). */
+const sizeCache = new Map();
+function imgSize(p) {
+  if (!assetExists(p)) return null;
+  if (sizeCache.has(p)) return sizeCache.get(p);
+  let out = null;
+  try {
+    const b = fs.readFileSync(path.join(SRC, p.replace(/^\//, "")));
+    if (b[0] === 0x89 && b.toString("ascii", 1, 4) === "PNG") out = { w: b.readUInt32BE(16), h: b.readUInt32BE(20) };
+    else if (b.toString("ascii", 0, 4) === "RIFF" && b.toString("ascii", 8, 12) === "WEBP") {
+      const kind = b.toString("ascii", 12, 16);
+      if (kind === "VP8X") out = { w: 1 + b.readUIntLE(24, 3), h: 1 + b.readUIntLE(27, 3) };
+      else if (kind === "VP8 ") out = { w: b.readUInt16LE(26) & 0x3fff, h: b.readUInt16LE(28) & 0x3fff };
+      else if (kind === "VP8L") { const n = b.readUInt32LE(21); out = { w: (n & 0x3fff) + 1, h: ((n >> 14) & 0x3fff) + 1 }; }
+    } else if (b[0] === 0xff && b[1] === 0xd8) {
+      let i = 2;
+      while (i < b.length) {
+        if (b[i] !== 0xff) { i++; continue; }
+        const m = b[i + 1];
+        if (m >= 0xc0 && m <= 0xcf && ![0xc4, 0xc8, 0xcc].includes(m)) { out = { w: b.readUInt16BE(i + 7), h: b.readUInt16BE(i + 5) }; break; }
+        i += 2 + b.readUInt16BE(i + 2);
+      }
+    }
+  } catch { out = null; }
+  sizeCache.set(p, out);
+  return out;
+}
+const sizeAttrs = (p) => { const d = imgSize(p); return d ? ` width="${d.w}" height="${d.h}"` : ""; };
+
 /** An image inside a fixed-ratio frame. Falls back to a designed title card
  *  when the file is missing, and serves .webp automatically when one exists. */
 function media({ src, alt = "", ratio = "4/3", label = "", note = "Photograph to be added", cls = "", eager = false, sizes = "(min-width: 900px) 50vw, 100vw", focus = "" }) {
@@ -169,7 +199,7 @@ function media({ src, alt = "", ratio = "4/3", label = "", note = "Photograph to
   const webp = src.replace(/\.(jpe?g|png)$/i, ".webp");
   const attrs = `alt="${esc(alt)}" ${eager ? 'fetchpriority="high" decoding="async"' : 'loading="lazy" decoding="async"'}`;
   const source = assetExists(webp) && webp !== src ? `<source srcset="${webp}" type="image/webp" sizes="${sizes}">` : "";
-  return `<div class="media ${cls}" style="--ratio:${ratio}" data-fallback="${esc(label || alt)}"><picture>${source}<img src="${src}" ${attrs}${focus ? ` style="object-position:${esc(focus)}"` : ""}></picture></div>`;
+  return `<div class="media ${cls}" style="--ratio:${ratio}" data-fallback="${esc(label || alt)}"><picture>${source}<img src="${src}" ${attrs}${sizeAttrs(src)}${focus ? ` style="object-position:${esc(focus)}"` : ""}></picture></div>`;
 }
 
 /** A click-to-load video. Nothing is downloaded until the visitor presses play. */
@@ -208,7 +238,7 @@ const visibleWork = cleanWork.filter((w) => site.showPlaceholders || !w.placehol
  * HTML is used as it is (scripts and inline handlers removed). */
 function inlineMd(t) {
   return esc(t)
-    .replace(/!\[([^\]]*)\]\(([^)\s]+)\)/g, (_, alt, src) => `<img src="${src}" alt="${alt}" loading="lazy" decoding="async">`)
+    .replace(/!\[([^\]]*)\]\(([^)\s]+)\)/g, (_, alt, src) => `<img src="${src}" alt="${alt}"${sizeAttrs(src)} loading="lazy" decoding="async">`)
     .replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (_, txt, href) => `<a href="${href}"${/^https?:/.test(href) && !href.startsWith(site.siteUrl) ? ' target="_blank" rel="noopener"' : ""}>${txt}</a>`)
     .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>")
     .replace(/(^|[^*])\*([^*\s][^*]*)\*/g, "$1<em>$2</em>");
@@ -334,6 +364,11 @@ ${body}
   </div>
   <div class="wrap footer-base"><span>&copy; ${YEAR} ${esc(site.name)}. All rights reserved.</span>${site.formerly ? `<span>${esc(site.formerly)}</span>` : ""}</div>
 </footer>
+
+${url.startsWith("/contact/") ? "" : `<div class="mobile-book" aria-label="Book a show">
+  <a class="btn btn--solid" href="/contact/#book-a-show">Book a Show</a>${whatsappNumber ? `
+  <a class="btn btn--whatsapp" href="https://wa.me/${esc(whatsappNumber)}" target="_blank" rel="noopener">${icons.chat}<span>WhatsApp</span></a>` : ""}
+</div>`}
 
 <dialog class="lightbox" id="lightbox" aria-label="Media viewer">
   <button class="lightbox-close" type="button" data-lightbox-close>Close</button>
@@ -563,6 +598,7 @@ function homePage() {
       <div><p class="eyebrow">${esc(h.showsSection.eyebrow)}</p><h2>${esc(h.showsSection.heading)}</h2><p>${esc(h.showsSection.text)}</p></div>
       ${arrowLink(h.showsSection.link, "/shows/")}
     </div>
+    ${h.showsSection.showreel && h.showsSection.showreel.id ? `<div class="showreel reveal">${videoFacade({ type: "youtube", ratio: "16/9", ...h.showsSection.showreel }, { lightbox: true })}</div>` : ""}
     <div class="show-cards reveal">${featuredShows.map(showCard).join("")}</div>
   </div>
 </section>
@@ -1293,6 +1329,10 @@ const oldHosts = site.oldDomain ? [`https://${site.oldDomain}`, `https://www.${s
 write("_redirects", [
   "# Editing dashboard (Pages CMS)",
   "/admin  https://app.pagescms.org  302",
+  "",
+  "# Renamed show: Nation First is now Rashtra Sarvopari",
+  "/shows/nation-first  /shows/rashtra-sarvopari/  301",
+  "/shows/nation-first/  /shows/rashtra-sarvopari/  301",
   "",
   "# Old page addresses on this domain",
   ...oldPaths.filter(([from]) => !["/about", "/contact", "/privacy-policy", ...(posts.length ? ["/blog"] : [])].includes(from)).map(([from, to]) => `${from}  ${to}  301`),

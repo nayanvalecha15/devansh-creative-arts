@@ -1,12 +1,12 @@
 {
   "order": 5,
-  "slug": "nation-first",
-  "name": "Nation First",
-  "tagline": "Rashtra Sarvopari",
+  "slug": "rashtra-sarvopari",
+  "name": "Rashtra Sarvopari",
+  "tagline": "Nation First",
   "accent": "#e9792b",
   "summary": "A patriotic stage show celebrating India's spirit, unity and pride through live music, performance and storytelling.",
   "description": [
-    "Nation First — Rashtra Sarvopari — is a patriotic production built around live music, performance and storytelling. It is designed to bring an audience of every generation together around a shared pride in the country.",
+    "Rashtra Sarvopari (Nation First) is a patriotic production built around live music, performance and storytelling. It is designed to bring an audience of every generation together around a shared pride in the country.",
     "The show suits national days and institutional events that want a complete stage programme rather than a series of separate acts."
   ],
   "facts": [],
@@ -50,15 +50,24 @@
       "alt": "Mohit Shewani on stage in a Rashtra Sarvopari jacket, holding a microphone"
     }
   ],
-  "videos": [],
+  "videos": [
+    {
+      "type": "youtube",
+      "id": "oMitw0HTY0A",
+      "title": "Watch Rashtra Sarvopari",
+      "poster": "/assets/img/shows/nation-first/stage-haze.jpg",
+      "ratio": "16/9"
+    }
+  ],
   "credits": "",
   "performances": [],
   "riderPdf": "",
-  "seoTitle": "Rashtra Sarvopari (Nation First) — Live Patriotic Show",
+  "seoTitle": "Rashtra Sarvopari — Patriotic Live Show",
   "altNames": [
-    "Rashtra Sarvopari"
+    "Nation First",
+    "राष्ट्र सर्वोपरि"
   ],
-  "seoDescription": "Nation First (Rashtra Sarvopari): a live patriotic show with music and storytelling for Independence Day, Republic Day and institutional events.",
+  "seoDescription": "Rashtra Sarvopari (Nation First): a live patriotic show with music and storytelling for Independence Day, Republic Day and institutional events.",
   "galleryRatio": "3/2",
   "posterFocus": "60% 40%"
 }

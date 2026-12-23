@@ -76,7 +76,15 @@
       "alt": "A full auditorium watching Journey of Sindhis"
     }
   ],
-  "videos": [],
+  "videos": [
+    {
+      "type": "youtube",
+      "id": "fvvZSaypFXk",
+      "title": "Watch Journey of Sindhis",
+      "poster": "/assets/img/shows/journey-of-sindhis/auditorium.jpg",
+      "ratio": "16/9"
+    }
+  ],
   "credits": "By Mohit Shewani · Writer: Khiman U Mulani · Script transliteration: Bhagwan Babani",
   "performances": [
     {
