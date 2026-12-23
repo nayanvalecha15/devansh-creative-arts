@@ -541,7 +541,7 @@ function homePage() {
 </section>
 
 <div class="marquee" aria-hidden="true">
-  <div class="marquee-track">${[0, 1].map(() => `<ul class="marquee-group">${[...shows.map((s) => s.name), ...areaList().map((a) => a.name)].map((n) => `<li>${esc(n)}</li>`).join("")}</ul>`).join("")}</div>
+  <div class="marquee-track">${[0, 1, 2].map(() => `<ul class="marquee-group">${[...shows.map((s) => s.name), ...areaList().map((a) => a.name)].map((n) => `<li>${esc(n)}</li>`).join("")}</ul>`).join("")}</div>
 </div>
 
 <section class="section on-dark areas" id="what-we-do">

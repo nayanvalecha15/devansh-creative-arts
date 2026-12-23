@@ -779,12 +779,12 @@ html:not(.js) .contact-section { padding-top: var(--section); }
 
 /* Running strip of show and service names */
 .marquee { overflow: hidden; padding-block: 18px; background: var(--saffron); color: var(--navy-950); border-block: 1px solid rgba(10, 10, 10, 0.2); }
-.marquee-track { display: flex; width: max-content; animation: marquee 38s linear infinite; }
+.marquee-track { display: flex; width: max-content; animation: marquee 45s linear infinite; }
 .marquee:hover .marquee-track { animation-play-state: paused; }
 .marquee-group { display: flex; flex: none; }
 .marquee-group li { display: flex; align-items: center; gap: 28px; padding-right: 28px; font-family: var(--serif); font-weight: 800; font-size: clamp(1rem, 1.8vw, 1.35rem); letter-spacing: 0.02em; text-transform: uppercase; white-space: nowrap; }
 .marquee-group li::after { content: ""; width: 9px; height: 9px; border-radius: 50%; background: currentColor; opacity: 0.55; }
-@keyframes marquee { to { transform: translateX(-50%); } }
+@keyframes marquee { to { transform: translateX(-33.3333%); } }
 
 /* Cards: lift on hover, accent line draws under the title */
 .show-card-link, .work-card > a, .area-card a { transition: transform 0.35s var(--ease-out), border-color 0.25s, box-shadow 0.35s var(--ease-out); }
@@ -813,7 +813,7 @@ html:not(.js) .contact-section { padding-top: var(--section); }
   .motion .reveal, .motion .reveal:not(.is-in), .motion .reveal-stagger > *, .motion .reveal:not(.is-in) .reveal-stagger > * { opacity: 1 !important; transform: none !important; transition: none !important; }
   *, *::before, *::after { animation: none !important; transition-duration: 0.01ms !important; }
   .marquee-track { width: auto; flex-wrap: wrap; justify-content: center; }
-  .marquee-group + .marquee-group { display: none; }
+  .marquee-group ~ .marquee-group { display: none; }
   .marquee-group { flex-wrap: wrap; justify-content: center; }
   .scroll-progress { display: none; }
 }
