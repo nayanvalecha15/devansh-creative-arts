@@ -1249,6 +1249,10 @@ function write(rel, html) {
 fs.mkdirSync(DIST, { recursive: true });
 for (const f of fs.readdirSync(DIST)) fs.rmSync(path.join(DIST, f), { recursive: true, force: true });
 fs.cpSync(path.join(SRC, "assets"), path.join(DIST, "assets"), { recursive: true });
+/* The Krishnayan show site (sites/krishnayan) is copied as-is. Netlify serves it
+ * at krishnayan.devanshcreativearts.com through the host rules in _redirects. */
+const KRISHNAYAN_HOST = "krishnayan.devanshcreativearts.com";
+if (fs.existsSync(path.join(ROOT, "sites", "krishnayan"))) fs.cpSync(path.join(ROOT, "sites", "krishnayan"), path.join(DIST, "krishnayan-site"), { recursive: true });
 
 const routes = ["/", "/shows/", ...shows.map((s) => `/shows/${s.slug}/`), ...divisions.map((d) => `/${d.slug}/`), "/work/", "/about/", "/contact/", "/privacy-policy/", ...(posts.length ? ["/blog/", ...posts.map((p) => `/blog/${p.slug}/`)] : [])];
 
@@ -1329,6 +1333,11 @@ const oldHosts = site.oldDomain ? [`https://${site.oldDomain}`, `https://www.${s
 write("_redirects", [
   "# Editing dashboard (Pages CMS)",
   "/admin  https://app.pagescms.org  302",
+  "",
+  "# Krishnayan show site on its own subdomain (files live in /krishnayan-site/)",
+  `https://${KRISHNAYAN_HOST}/*  /krishnayan-site/:splat  200!`,
+  `${site.siteUrl}/krishnayan-site/*  https://${KRISHNAYAN_HOST}/:splat  301!`,
+  `https://www.devanshcreativearts.com/krishnayan-site/*  https://${KRISHNAYAN_HOST}/:splat  301!`,
   "",
   "# Renamed show: Nation First is now Rashtra Sarvopari",
   "/shows/nation-first  /shows/rashtra-sarvopari/  301",
