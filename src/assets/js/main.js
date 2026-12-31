@@ -288,6 +288,23 @@
       var data = new FormData(form);
       if (data.get("bot-field")) return; // spam trap
       $(".form-status", form).hidden = true;
+
+      // No form server (GitHub Pages): hand the enquiry to WhatsApp, where the visitor presses send.
+      if (provider === "whatsapp") {
+        var lines = ["Website enquiry"];
+        data.forEach(function (value, key) { if (value && key !== "form-name" && key !== "bot-field") lines.push(key.replace(/-/g, " ") + ": " + value); });
+        var link = "https://wa.me/" + document.body.getAttribute("data-whatsapp") + "?text=" + encodeURIComponent(lines.join("\n"));
+        var box = $(".form-status", form);
+        box.innerHTML = "";
+        box.appendChild(document.createTextNode("To send your enquiry, "));
+        var wa = document.createElement("a");
+        wa.href = link; wa.target = "_blank"; wa.rel = "noopener"; wa.textContent = "open WhatsApp and press send";
+        box.appendChild(wa);
+        box.appendChild(document.createTextNode(", or email us at " + contactEmail + "."));
+        box.hidden = false;
+        window.open(link, "_blank", "noopener");
+        return;
+      }
       form.setAttribute("aria-busy", "true");
 
       var done = function () { form.removeAttribute("aria-busy"); };

@@ -311,7 +311,7 @@ ${site.analytics?.ga4 ? `<script async src="https://www.googletagmanager.com/gta
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","${esc(site.analytics.ga4)}");</script>` : ""}
 ${graph.length ? `<script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", "@graph": graph })}</script>` : ""}
 </head>
-<body class="theme-${theme}"${accent ? ` style="--accent:${accent}"` : ""} data-form-provider="${esc(site.forms.provider)}" data-form-endpoint="${esc(site.forms.endpoint)}" data-contact-email="${esc(email)}">
+<body class="theme-${theme}"${accent ? ` style="--accent:${accent}"` : ""} data-form-provider="${esc(process.env.GITHUB_ACTIONS && site.forms.provider !== "endpoint" ? "whatsapp" : site.forms.provider)}" data-whatsapp="${esc(JSON.stringify(site).match(/"whatsappNumber":"(\d+)"/)?.[1] || "")}" data-form-endpoint="${esc(site.forms.endpoint)}" data-contact-email="${esc(email)}">
 <a class="skip-link" href="#main">Skip to content</a>
 
 <header class="site-header" id="siteHeader">
@@ -1341,6 +1341,13 @@ write("_redirects", [
   ...oldHosts.flatMap((h) => [...oldPaths.map(([from, to]) => `${h}${from}  ${site.siteUrl}${to}  301!`), `${h}/*  ${site.siteUrl}/:splat  301!`]),
   "",
 ].join("\n"));
+
+/* GitHub Pages ignores _redirects and _headers: write small forwarding pages for old addresses. */
+if (process.env.GITHUB_ACTIONS) {
+  const stubs = [["admin", "https://app.pagescms.org"], ["shows/nation-first", "/shows/rashtra-sarvopari/"], ["our-shows", "/shows/"], ["founder", "/about/#founder"], ["media-mentions", "/about/"], ["page", "/"], ["creative-services", "/production/"]];
+  for (const [from, to] of stubs) write(`${from}/index.html`, `<!DOCTYPE html><meta charset="utf-8"><title>Moved</title><meta name="robots" content="noindex"><meta http-equiv="refresh" content="0; url=${to}"><a href="${to}">This page has moved.</a>`);
+  write("CNAME", new URL(site.siteUrl).hostname + "\n");
+}
 
 console.log(`Built ${routes.length + 1} pages into dist/`);
 if (site.reviewMode) console.log("Review mode is ON — review markers are visible. Turn off 'Show yellow review markers' in Site settings (content/settings/site.json) before launch.");
