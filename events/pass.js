@@ -4,6 +4,7 @@ api("pass/" + query.get("c")).then(async (p) => {
   p.qr = await QRCode.toDataURL(`${base}admin.html?checkin=${p.code}`, { width: 320, margin: 2 });
   showEvent(p);
   $("person").textContent = p.person;
+  $("seats").textContent = p.seats > 1 ? `Admits ${p.seats} people` : "Admits 1 person";
   $("code").textContent = p.code;
   $("qr").src = p.qr;
   $("keep").href = "https://wa.me/?text=" + encodeURIComponent(

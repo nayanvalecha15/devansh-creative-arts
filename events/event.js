@@ -16,7 +16,7 @@ form.addEventListener("submit", async (ev) => {
   try {
     const r = await api(`events/${slug}/register`, {
       name: field("name").value, mobile: field("mobile").value, email: field("email").value,
-      website: field("website").value, consent: field("consent").checked,
+      seats: Number(field("seats").value), website: field("website").value, consent: field("consent").checked,
       whatsappConsent: field("whatsappConsent").checked,
     });
     location.href = `pass.html?c=${r.code}&new=1&email=${r.emailed ? 1 : 0}`;

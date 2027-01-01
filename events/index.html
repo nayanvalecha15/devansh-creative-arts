@@ -27,6 +27,12 @@
       <label>Full name <input name="name" autocomplete="name" required minlength="2" maxlength="80"></label>
       <label>Mobile number <input name="mobile" type="tel" autocomplete="tel" required maxlength="20" placeholder="+91 98765 43210"></label>
       <label>Gmail / email address <input name="email" type="email" autocomplete="email" required maxlength="120" placeholder="you@gmail.com"></label>
+      <fieldset class="seats"><legend>Number of seats</legend>
+        <label><input type="radio" name="seats" value="1" checked><span>1</span></label>
+        <label><input type="radio" name="seats" value="2"><span>2</span></label>
+        <label><input type="radio" name="seats" value="3"><span>3</span></label>
+        <label><input type="radio" name="seats" value="4"><span>4</span></label>
+      </fieldset>
       <label class="check"><input type="checkbox" name="consent" required> <span>I agree that the organiser may use these details to run this event and contact me about it. <a href="privacy.html" target="_blank">How my data is used</a></span></label>
       <label class="check" id="consentWhatsapp" hidden><input type="checkbox" name="whatsappConsent"> <span>Send my confirmation on WhatsApp too</span></label>
       <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">

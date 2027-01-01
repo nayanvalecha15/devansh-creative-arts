@@ -33,6 +33,13 @@ footer { border-top: 1px solid var(--line); padding: 22px 20px; text-align: cent
 label { display: block; font-size: 13px; font-weight: 600; letter-spacing: .03em; margin-bottom: 16px; }
 input { display: block; width: 100%; margin-top: 6px; padding: 12px; font: inherit; color: var(--text); background: var(--bg); border: 1px solid #444; border-radius: 4px; }
 input:focus-visible, button:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.seats { border: 0; padding: 0; margin: 0 0 16px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.seats legend { font-size: 13px; font-weight: 600; letter-spacing: .03em; margin-bottom: 6px; padding: 0; }
+.seats label { position: relative; margin: 0; }
+.seats input { position: absolute; opacity: 0; margin: 0; }
+.seats span { display: block; padding: 12px 0; text-align: center; font-size: 18px; border: 1px solid #444; border-radius: 4px; cursor: pointer; }
+.seats input:checked + span { background: var(--accent); border-color: var(--accent); color: #0a0a0a; font-weight: 700; }
+.seats input:focus-visible + span { outline: 2px solid var(--accent); outline-offset: 2px; }
 label.check { display: flex; gap: 10px; align-items: flex-start; font-weight: 400; font-size: 14px; }
 label.check input { width: 18px; height: 18px; margin: 3px 0 0; flex: none; accent-color: var(--accent); }
 button, .button { display: inline-block; padding: 11px 18px; font: 700 14px Inter, sans-serif; border: 1px solid var(--accent); border-radius: 4px; background: var(--accent); color: #0a0a0a; cursor: pointer; text-decoration: none; }

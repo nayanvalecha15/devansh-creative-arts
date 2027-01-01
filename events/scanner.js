@@ -49,8 +49,8 @@ async function scanned(text) {
   try {
     const r = await api("admin/checkin", { code });
     beep(!r.already);
-    if (r.already) show("warn", "Already checked in", `${r.name}, at ${new Date(r.checked_in_at).toLocaleTimeString()}`);
-    else show("", "Welcome", `${r.name} \u00b7 ${r.event}`);
+    if (r.already) show("warn", "Already checked in", `${r.name} (seats: ${r.seats}), at ${new Date(r.checked_in_at).toLocaleTimeString()}`);
+    else show("", `Welcome \u00b7 Admit ${r.seats}`, `${r.name} \u00b7 ${r.event}`);
     load(); // refresh the counts without holding up the next guest
   } catch (err) {
     lastCode = "";

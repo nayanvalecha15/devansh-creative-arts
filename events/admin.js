@@ -54,7 +54,7 @@ function card(e) {
     el("h3", { textContent: e.name }),
     el("p", { className: "muted", textContent: [e.starts, e.venue].filter(Boolean).join(" · ") }),
     el("p", { className: "number", textContent: e.registered }),
-    el("p", { className: "muted", textContent: `registered${e.capacity ? " of " + e.capacity : ""} · ${e.attended} attended` }),
+    el("p", { className: "muted", textContent: `seats booked${e.capacity ? " of " + e.capacity : ""} · ${e.attended} attended` }),
     el("p", { className: "link" }, el("a", { href: link, target: "_blank", textContent: link })),
     el("div", { className: "row" }, copy, share,
       el("button", { className: "plain", textContent: "Guests", onclick: () => showPeople(e) }),
@@ -100,8 +100,8 @@ function drawPeople() {
       href: `https://wa.me/${r.mobile_key}?text=${encodeURIComponent(message)}`,
     });
     const remove = el("button", { className: "danger", textContent: "Delete", onclick: () => removeGuest(r) });
-    const labels = ["Name", "Mobile", "Email", "ID", "Email sent", "WhatsApp", "Attended", ""];
-    return el("tr", {}, ...[r.name, r.mobile, r.email, r.code, r.email_status, whatsapp, attended, remove]
+    const labels = ["Name", "Mobile", "Email", "Seats", "ID", "Email sent", "WhatsApp", "Attended", ""];
+    return el("tr", {}, ...[r.name, r.mobile, r.email, r.seats || 1, r.code, r.email_status, whatsapp, attended, remove]
       .map((v, i) => {
         const cell = el("td", {}, v);
         cell.dataset.label = labels[i];
@@ -114,7 +114,7 @@ const checkIn = guard(async (code) => {
   const r = await api("admin/checkin", { code });
   notice(r.already
     ? `Already checked in: ${r.name} (${r.event}) at ${new Date(r.checked_in_at).toLocaleString()}`
-    : `Welcome, ${r.name}. Checked in for ${r.event}.`, r.already);
+    : `Welcome, ${r.name}. Admit ${r.seats}. Checked in for ${r.event}.`, r.already);
   window.scrollTo(0, 0);
   await load();
   if (shown) await showPeople(shown);
@@ -128,7 +128,7 @@ const removeGuest = guard(async (r) => {
 });
 
 const removeEvent = guard(async (e) => {
-  if (!confirm(`Delete "${e.name}" and all ${e.registered} registrations? This cannot be undone. Download the CSV first if you need it.`)) return;
+  if (!confirm(`Delete "${e.name}" and all its registrations (${e.registered} seats)? This cannot be undone. Download the CSV first if you need it.`)) return;
   await api("admin/events/" + e.id, {}, "DELETE");
   if (shown?.id === e.id) { shown = null; $("people").hidden = true; }
   await load();
@@ -181,12 +181,12 @@ start();
 // The guest list is turned into a spreadsheet file here, in the browser.
 $("export").onclick = (ev) => {
   ev.preventDefault();
-  const columns = ["code", "name", "mobile", "email", "created_at", "checked_in_at", "email_status"];
+  const columns = ["code", "name", "mobile", "email", "seats", "created_at", "checked_in_at", "email_status"];
   const cell = (v) => {
     const s = String(v ?? "");
     return `"${(/^[=+\-@\t\r]/.test(s) ? "'" + s : s).replace(/"/g, '""')}"`;
   };
-  const csv = [columns, ...registrations.map((r) => columns.map((c) => r[c]))].map((row) => row.map(cell).join(",")).join("\r\n");
+  const csv = [columns, ...registrations.map((r) => columns.map((c) => (c === "seats" ? r.seats || 1 : r[c])))].map((row) => row.map(cell).join(",")).join("\r\n");
   const a = el("a", { href: URL.createObjectURL(new Blob(["\uFEFF" + csv], { type: "text/csv" })), download: "registrations.csv" });
   a.click();
   URL.revokeObjectURL(a.href);
