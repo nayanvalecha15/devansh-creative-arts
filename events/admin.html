@@ -32,8 +32,13 @@
     </div>
     <section class="card scanner">
       <button class="block" id="scan">Scan QR pass</button>
-      <video id="camera" playsinline muted hidden></video>
-      <div class="notice" id="scanResult" role="status" hidden></div>
+      <div class="viewfinder" id="viewfinder" hidden>
+        <video id="camera" playsinline muted></video>
+        <div class="frame"></div>
+      </div>
+      <div class="result" id="scanResult" role="status" hidden></div>
+      <label class="button plain block photo">Scan from a photo<input type="file" id="photo" accept="image/*" hidden></label>
+      <p class="muted">Hold the guest's QR inside the square. For the camera, open this page in Chrome or Safari, not inside Gmail or WhatsApp.</p>
     </section>
     <div class="notice" id="checkinResult" role="status" hidden></div>
 
