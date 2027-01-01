@@ -3,6 +3,7 @@ const base = new URL(".", location.href).href;
 api("pass/" + query.get("c")).then(async (p) => {
   p.qr = await QRCode.toDataURL(`${base}admin.html?checkin=${p.code}`, { width: 320, margin: 2 });
   showEvent(p);
+  if (/bhajan/i.test(p.name)) brand();
   $("person").textContent = p.person;
   $("seats").textContent = p.seats > 1 ? `Admits ${p.seats} people` : "Admits 1 person";
   $("code").textContent = p.code;

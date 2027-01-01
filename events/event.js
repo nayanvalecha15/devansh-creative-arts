@@ -1,6 +1,7 @@
-const slug = new URLSearchParams(location.search).get("e");
+const slug = new URLSearchParams(location.search).get("e") || document.body.dataset.event;
 const form = $("form");
 const field = (n) => form.elements.namedItem(n);
+if (slug && slug.startsWith("bhajan-")) { brand(); $("banner").hidden = false; }
 
 if (!slug) $("name").textContent = "Please use the registration link sent to you.";
 else api("events/" + slug).then((e) => {
@@ -19,7 +20,7 @@ form.addEventListener("submit", async (ev) => {
       seats: Number(field("seats").value), website: field("website").value, consent: field("consent").checked,
       whatsappConsent: field("whatsappConsent").checked,
     });
-    location.href = `pass.html?c=${r.code}&new=1&email=${r.emailed ? 1 : 0}`;
+    location.href = `${document.body.dataset.root || ""}pass.html?c=${r.code}&new=1&email=${r.emailed ? 1 : 0}`;
   } catch (err) {
     $("error").textContent = err.message;
     $("submit").disabled = false;

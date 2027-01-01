@@ -85,3 +85,12 @@ th, td { padding: 11px 8px; border-bottom: 1px solid var(--line); text-align: le
   td { display: flex; justify-content: space-between; gap: 14px; text-align: right; border: 0; padding: 6px 0; }
   td::before { content: attr(data-label); color: var(--soft); text-align: left; flex: none; }
 }
+/* Bhajan Clubbing branding */
+body.bc { --accent: #1fc9bd; background: radial-gradient(900px 520px at 50% 0, #10302d 0, var(--bg) 70%) no-repeat var(--bg); }
+.banner { position: relative; max-width: 1040px; margin: 0 auto; height: clamp(200px, 36vw, 340px); border-radius: 14px; overflow: hidden; }
+.banner img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 28%; }
+.banner div { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: flex-end; padding: 20px 24px; background: linear-gradient(transparent 30%, rgba(8, 14, 14, .93)); }
+.banner p { margin: 0; color: #d7efec; font-style: italic; }
+.banner .wordmark { font: 800 clamp(32px, 7vw, 62px)/1.05 Montserrat, system-ui, sans-serif; font-style: normal; text-transform: uppercase; color: #fff; }
+.wordmark span { color: var(--accent); }
+@media (max-width: 1080px) { .banner { margin: 0 20px; } }

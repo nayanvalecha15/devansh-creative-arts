@@ -20,6 +20,8 @@ async function api(path, body, method) {
   return data;
 }
 
+const brand = () => document.body.classList.add("bc");
+
 function showEvent(e) {
   document.title = e.name;
   for (const k of ["name", "starts", "venue", "description", "organiser"]) $(k).textContent = e[k] || "";
