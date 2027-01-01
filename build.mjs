@@ -1352,3 +1352,6 @@ if (process.env.GITHUB_ACTIONS) {
 console.log(`Built ${routes.length + 1} pages into dist/`);
 if (site.reviewMode) console.log("Review mode is ON — review markers are visible. Turn off 'Show yellow review markers' in Site settings (content/settings/site.json) before launch.");
 [...new Set(warnings)].forEach((w) => console.warn("  ! " + w));
+
+/* Event registration pages (plain files, copied as they are). */
+fs.cpSync(path.join(ROOT, "events"), path.join(DIST, "events"), { recursive: true });
