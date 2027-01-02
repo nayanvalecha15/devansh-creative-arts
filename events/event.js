@@ -8,6 +8,7 @@ else api("events/" + slug).then((e) => {
   showEvent(e);
   $("consentWhatsapp").hidden = true;
   $(e.open ? "form" : "closed").hidden = false;
+  if ($("cta")) $("cta").hidden = !e.open;
 }).catch((err) => { $("name").textContent = err.message; });
 
 form.addEventListener("submit", async (ev) => {

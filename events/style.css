@@ -85,11 +85,30 @@ th, td { padding: 11px 8px; border-bottom: 1px solid var(--line); text-align: le
   td { display: flex; justify-content: space-between; gap: 14px; text-align: right; border: 0; padding: 6px 0; }
   td::before { content: attr(data-label); color: var(--soft); text-align: left; flex: none; }
 }
-/* Bhajan Clubbing branding */
-body.bc { background: radial-gradient(900px 520px at 50% 0, #12233f 0, var(--bg) 70%) no-repeat var(--bg); }
-.banner { max-width: 720px; margin: 0 auto; padding: 0 20px; text-align: center; }
-.banner img { display: block; width: 100%; height: auto; border-radius: 14px; }
-.banner div { padding-top: 16px; }
-.banner p { margin: 0; color: #e4e9f2; font-style: italic; }
-.banner .wordmark { font: 800 clamp(32px, 7vw, 62px)/1.05 Montserrat, system-ui, sans-serif; font-style: normal; text-transform: uppercase; color: #4da3ff; }
+/* Bhajan Clubbing branding, matching the 14 February poster */
+body.bc { --bg: #0d1533; --panel: #141f45; --line: #2b376a; --soft: #c3c9e4; --maroon: #9c3348;
+  background: radial-gradient(900px 600px at 15% 0, #24408f 0, transparent 70%) no-repeat, var(--bg); }
+body.bc .top:has(+ .stage) { display: none; } /* the poster carries the logo */
+body.bc .stage { display: grid; grid-template-columns: minmax(0, 480px) minmax(0, 480px); justify-content: center; align-items: start; gap: 36px; padding: 24px 20px 48px; }
+.banner { text-align: center; }
+.poster { aspect-ratio: 900 / 1024; overflow: hidden; border-radius: 14px 14px 0 0; }
+.poster img { display: block; width: 100%; height: auto; }
+.cta { display: block; background: var(--maroon); color: #fff; padding: 14px 10px; font-weight: 700; letter-spacing: .22em; text-transform: uppercase; text-decoration: none; }
+.place { margin: 14px 0 0; font: 800 clamp(20px, 5vw, 28px)/1.25 Montserrat, system-ui, sans-serif; letter-spacing: .12em; text-transform: uppercase; color: #e8ebfa; }
+.place span { display: block; }
+.banner .wordmark { margin: 26px 0 0; font: 800 clamp(30px, 7vw, 44px)/1.1 Montserrat, system-ui, sans-serif; text-transform: uppercase; color: #4da3ff; }
 .wordmark span { color: #f4511e; }
+.tagline { margin: 4px 0 0; font-style: italic; color: var(--soft); }
+body.bc main.split { display: flex; flex-direction: column; gap: 8px; width: 100%; margin: 0; padding: 0; }
+body.bc main.split section:nth-child(2) { order: -1; }
+body.bc h1 { font-size: 24px; }
+body.bc #form { scroll-margin-top: 16px; }
+body.bc button.block { background: var(--maroon); border-color: var(--maroon); color: #fff; letter-spacing: .18em; text-transform: uppercase; }
+body.bc .seats input:checked + span { background: var(--maroon); border-color: #e8ebfa; color: #fff; }
+body.bc input { border-color: #46548f; }
+body.bc a:not(.cta):not(.button) { color: #8fc4ff; }
+@media (max-width: 880px) {
+  body.bc .stage { grid-template-columns: minmax(0, 480px); gap: 24px; padding: 0 0 40px; }
+  body.bc main.split { padding: 0 16px; }
+  .poster { border-radius: 0; }
+}
