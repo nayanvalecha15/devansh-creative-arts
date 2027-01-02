@@ -313,6 +313,7 @@ ${graph.length ? `<script type="application/ld+json">${JSON.stringify({ "@contex
 </head>
 <body class="theme-${theme}"${accent ? ` style="--accent:${accent}"` : ""} data-form-provider="${esc(process.env.GITHUB_ACTIONS && site.forms.provider !== "endpoint" ? "whatsapp" : site.forms.provider)}" data-whatsapp="${esc(JSON.stringify(site).match(/"whatsappNumber":"(\d+)"/)?.[1] || "")}" data-form-endpoint="${esc(site.forms.endpoint)}" data-contact-email="${esc(email)}">
 <a class="skip-link" href="#main">Skip to content</a>
+<div class="scroll-progress" aria-hidden="true"></div>
 
 <header class="site-header" id="siteHeader">
   <div class="wrap header-inner">
@@ -574,6 +575,10 @@ function homePage() {
   </div>
 </section>
 
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track">${[0, 1, 2].map(() => `<ul class="marquee-group">${[...shows.map((s) => s.name), ...areaList().map((a) => a.name)].map((n) => `<li>${esc(n)}</li>`).join("")}</ul>`).join("")}</div>
+</div>
+
 <section class="section on-dark areas" id="what-we-do">
   <div class="wrap">
     <div class="section-head reveal"><div><p class="eyebrow">${esc(h.areas.eyebrow)}</p><h2>${esc(h.areas.heading)}</h2><p>${esc(h.areas.text)}</p></div></div>
@@ -583,10 +588,10 @@ function homePage() {
 
 <section class="credibility on-dark">
   <div class="wrap credibility-grid">
-    <div class="credibility-number reveal"><strong>${esc(h.credibility.number)}</strong><span>${esc(h.credibility.label)}</span></div>
+    <div class="credibility-number reveal"><strong data-count>${esc(h.credibility.number)}</strong><span>${esc(h.credibility.label)}</span></div>
     <div class="reveal">
       <p class="lede">${esc(h.credibility.text)}</p>
-      <dl class="fact-row">${h.credibility.facts.map((f) => `<div><dt>${esc(f.label)}</dt><dd>${esc(f.value)}</dd></div>`).join("")}</dl>
+      <dl class="fact-row">${h.credibility.facts.map((f) => `<div><dt>${esc(f.label)}</dt><dd${/^\d{1,3}\+?$/.test(String(f.value).trim()) ? " data-count" : ""}>${esc(f.value)}</dd></div>`).join("")}</dl>
       ${h.credibility.press && pages.about.press?.items?.length ? `<p class="press-line">${esc(h.credibility.press)} ${arrowLink(h.credibility.pressLink || "See the coverage", "/about/#press")}</p>` : ""}
     </div>
   </div>

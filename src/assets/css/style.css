@@ -728,14 +728,94 @@ html:not(.js) .contact-section { padding-top: var(--section); }
 .lightbox-stage img { max-width: 100%; max-height: calc(100vh - 150px); border-radius: var(--radius); }
 
 /* -------------------------------------------------------------- motion */
-/* Content is always visible; scrolling into view only adds a gentle lift,
-   so a fast scroll or slow phone never shows blank gaps. */
-.js .reveal { transform: translateY(12px); transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1); }
-.js .reveal.is-in { transform: none; }
+/* All motion uses only transform and opacity, so it stays smooth on phones and
+   does not move the layout. Text is always in the HTML (good for search).
+   Content that is already on screen when a page opens is never hidden: the
+   script marks it shown before any fading starts. Everything here switches
+   off for visitors who ask their device for reduced motion. */
+:root { --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1); --ease-spring: cubic-bezier(0.34, 1.4, 0.5, 1); }
+
+/* Scroll reveals: fade and rise; grids reveal their items one after another */
+.motion .reveal:not(.is-in) { opacity: 0; transform: translateY(28px); }
+.motion .reveal { transition: opacity 0.7s var(--ease-out), transform 0.8s var(--ease-out); }
+.motion .reveal.is-in { opacity: 1; transform: none; }
+.motion .reveal-stagger > * { transition: opacity 0.6s var(--ease-out), transform 0.7s var(--ease-out); transition-delay: calc(var(--i, 0) * 90ms); }
+.motion .reveal:not(.is-in) .reveal-stagger > *, .motion .reveal-stagger.reveal:not(.is-in) > * { opacity: 0; transform: translateY(26px); }
+.motion .reveal.is-in .reveal-stagger > * { opacity: 1; transform: none; }
+
+/* Home hero: words and buttons arrive in sequence, the photo settles in */
+@keyframes rise { from { opacity: 0; transform: translateY(26px); } to { opacity: 1; transform: none; } }
+@keyframes bar { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes settle { from { transform: scale(1.12); } to { transform: scale(1); } }
+.theme-home .hero-inner > * { animation: rise 0.8s var(--ease-out) both; }
+.theme-home .hero-inner > :nth-child(1) { animation-delay: 0.05s; }
+.theme-home .hero-inner > :nth-child(2) { animation-delay: 0.15s; }
+.theme-home .hero-inner > :nth-child(3) { animation-delay: 0.35s; }
+.theme-home .hero-inner > :nth-child(4) { animation-delay: 0.5s; }
+.theme-home .hero-inner > .hero-areas { animation: none; }
+.theme-home .hero h1 em { animation: rise 0.8s var(--ease-out) 0.3s both; }
+.theme-home .hero h1::after { transform-origin: left; animation: bar 0.9s var(--ease-out) 0.55s both; }
+.theme-home .hero-media .media img { animation: settle 2.6s var(--ease-out) both; }
+.hero-areas li { animation: rise 0.6s var(--ease-out) both; animation-delay: calc(0.7s + var(--n, 0) * 70ms); }
+.hero-areas li:nth-child(2) { --n: 1; } .hero-areas li:nth-child(3) { --n: 2; } .hero-areas li:nth-child(4) { --n: 3; }
+
+/* Page heroes on inner pages: a quick lift for the heading block */
+.page-hero .wrap > *, .division-hero-grid > * { animation: rise 0.7s var(--ease-out) both; }
+.page-hero .wrap > :nth-child(2) { animation-delay: 0.1s; } .page-hero .wrap > :nth-child(3) { animation-delay: 0.2s; }
+.division-hero-grid > :nth-child(2) { animation-delay: 0.15s; }
+
+/* Slow parallax on the hero photo while scrolling (browsers that support it) */
+@supports (animation-timeline: scroll()) {
+  @keyframes drift { to { transform: translateY(18%); } }
+  .theme-home .hero-media { animation: drift linear both; animation-timeline: scroll(root); animation-range: 0 100vh; }
+}
+
+/* Thin orange reading-progress line under the header */
+.scroll-progress { position: fixed; top: 0; left: 0; right: 0; z-index: 150; height: 3px; background: var(--saffron); transform: scaleX(var(--progress, 0)); transform-origin: left; pointer-events: none; }
+@supports (animation-timeline: scroll()) {
+  @keyframes progress { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+  .scroll-progress { animation: progress linear both; animation-timeline: scroll(root); }
+}
+
+/* Running strip of show and service names */
+.marquee { overflow: hidden; padding-block: 18px; background: var(--saffron); color: var(--navy-950); border-block: 1px solid rgba(10, 10, 10, 0.2); }
+.marquee-track { display: flex; width: max-content; animation: marquee 45s linear infinite; }
+.marquee:hover .marquee-track { animation-play-state: paused; }
+.marquee-group { display: flex; flex: none; }
+.marquee-group li { display: flex; align-items: center; gap: 28px; padding-right: 28px; font-family: var(--serif); font-weight: 800; font-size: clamp(1rem, 1.8vw, 1.35rem); letter-spacing: 0.02em; text-transform: uppercase; white-space: nowrap; }
+.marquee-group li::after { content: ""; width: 9px; height: 9px; border-radius: 50%; background: currentColor; opacity: 0.55; }
+@keyframes marquee { to { transform: translateX(-33.3333%); } }
+
+/* Cards: lift on hover, accent line draws under the title */
+.show-card-link, .work-card > a, .area-card a { transition: transform 0.35s var(--ease-out), border-color 0.25s, box-shadow 0.35s var(--ease-out); }
+.show-card-link:hover, .work-card > a:hover { transform: translateY(-6px); }
+.area-card a:hover { transform: translateY(-4px); box-shadow: 0 22px 48px -20px color-mix(in srgb, var(--accent) 55%, transparent); }
+.show-card h3, .area-card h3 { background: linear-gradient(var(--accent), var(--accent)) no-repeat 0 100% / 0 2px; padding-bottom: 4px; transition: background-size 0.45s var(--ease-out); }
+.show-card-link:hover h3, .area-card a:hover h3 { background-size: 100% 2px; }
+.area-card a::before { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; background: linear-gradient(115deg, transparent 30%, rgba(255, 255, 255, 0.10) 50%, transparent 70%); transform: translateX(-120%); transition: transform 0.9s var(--ease-out); }
+.area-card a:hover::before { transform: translateX(120%); }
+.area-card-body { position: relative; z-index: 2; }
+.offerings li, .highlights li { transition: background-color 0.2s, transform 0.3s var(--ease-out); }
+.offerings li:hover, .highlights li:hover { transform: translateY(-3px); }
+
+/* Buttons: a light sweep across the orange button, a springy press */
+.btn { position: relative; overflow: hidden; }
+.btn--solid::after { content: ""; position: absolute; inset: 0; background: linear-gradient(115deg, transparent 35%, rgba(255, 255, 255, 0.45) 50%, transparent 65%); transform: translateX(-130%); transition: transform 0.7s var(--ease-out); pointer-events: none; }
+.btn--solid:hover::after { transform: translateX(130%); }
+.btn:active { transform: translateY(0) scale(0.97); transition-timing-function: var(--ease-spring); }
+
+/* Big number: a soft glow once it has counted up */
+.credibility-number strong { transition: text-shadow 0.8s; }
+.credibility-number strong.is-counted { text-shadow: 0 0 42px rgba(244, 81, 30, 0.35); }
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .js .reveal { opacity: 1; transform: none; transition: none; }
-  *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+  .motion .reveal, .motion .reveal:not(.is-in), .motion .reveal-stagger > *, .motion .reveal:not(.is-in) .reveal-stagger > * { opacity: 1 !important; transform: none !important; transition: none !important; }
+  *, *::before, *::after { animation: none !important; transition-duration: 0.01ms !important; }
+  .marquee-track { width: auto; flex-wrap: wrap; justify-content: center; }
+  .marquee-group ~ .marquee-group { display: none; }
+  .marquee-group { flex-wrap: wrap; justify-content: center; }
+  .scroll-progress { display: none; }
 }
 @media print { .site-header, .site-footer, .lightbox, .review-flag { display: none; } }
 

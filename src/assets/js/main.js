@@ -23,17 +23,73 @@
     if (e.key === "Escape" && header.classList.contains("nav-open")) { setNav(false); navToggle.focus(); }
   });
 
-  /* ------------------------------------------------- reveal-on-scroll (light) */
+  /* ------------------------------------------------------ motion: reveals */
+  var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var reveals = $$(".reveal");
-  if ("IntersectionObserver" in window) {
+  var GRIDS = ".show-cards, .area-cards, .work-row, .work-grid, .offerings, .highlights, .photo-wall, .steps, .other-shows, .gallery, .performances, .fact-row";
+  reveals.forEach(function (el) {
+    var grid = el.matches(GRIDS) ? el : el.querySelector(":scope > " + GRIDS.split(", ").join(", :scope > "));
+    if (!grid) return;
+    grid.classList.add("reveal-stagger");
+    Array.prototype.forEach.call(grid.children, function (child, i) { child.style.setProperty("--i", Math.min(i, 8)); });
+  });
+  if (!reduceMotion && "IntersectionObserver" in window) {
+    /* Anything already on screen is shown straight away, so nothing blinks */
+    var vh = window.innerHeight || document.documentElement.clientHeight;
+    reveals.forEach(function (el) { if (el.getBoundingClientRect().top < vh) el.classList.add("is-in"); });
+    document.documentElement.classList.add("motion");
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (entry) {
         if (entry.isIntersecting) { entry.target.classList.add("is-in"); io.unobserve(entry.target); }
       });
-    }, { threshold: 0.08, rootMargin: "0px 0px -6% 0px" });
-    reveals.forEach(function (el) { io.observe(el); });
+    }, { threshold: 0, rootMargin: "0px 0px 8% 0px" });
+    reveals.forEach(function (el) { if (!el.classList.contains("is-in")) io.observe(el); });
   } else {
     reveals.forEach(function (el) { el.classList.add("is-in"); });
+  }
+
+  /* --------------------------------------------- motion: numbers count up */
+  var counters = $$("[data-count]");
+  if (counters.length && !reduceMotion && "IntersectionObserver" in window) {
+    var countUp = function (el) {
+      var finalText = el.textContent;
+      var match = finalText.match(/[\d,]+/);
+      if (!match) return;
+      var target = parseInt(match[0].replace(/,/g, ""), 10);
+      var useCommas = match[0].indexOf(",") > -1;
+      var duration = target > 50 ? 1600 : 900;
+      var start = null;
+      el.setAttribute("aria-label", finalText);
+      var frame = function (now) {
+        if (start === null) start = now;
+        var t = Math.min((now - start) / duration, 1);
+        var eased = 1 - Math.pow(1 - t, 3);
+        var value = Math.round(target * eased);
+        el.textContent = finalText.replace(match[0], useCommas ? value.toLocaleString("en-IN") : String(value));
+        if (t < 1) window.requestAnimationFrame(frame);
+        else { el.textContent = finalText; el.classList.add("is-counted"); }
+      };
+      window.requestAnimationFrame(frame);
+    };
+    var countIo = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) { countUp(entry.target); countIo.unobserve(entry.target); }
+      });
+    }, { threshold: 0.6 });
+    counters.forEach(function (el) { countIo.observe(el); });
+  }
+
+  /* ------------------------- motion: reading-progress line (older browsers) */
+  var progress = $(".scroll-progress");
+  if (progress && !(window.CSS && CSS.supports && CSS.supports("animation-timeline: scroll()"))) {
+    var ticking = false;
+    var setProgress = function () {
+      var max = document.documentElement.scrollHeight - window.innerHeight;
+      progress.style.setProperty("--progress", max > 0 ? Math.min(window.scrollY / max, 1) : 0);
+      ticking = false;
+    };
+    window.addEventListener("scroll", function () { if (!ticking) { ticking = true; window.requestAnimationFrame(setProgress); } }, { passive: true });
+    setProgress();
   }
 
   /* ------------------------------- image fallback: never show a broken image */
